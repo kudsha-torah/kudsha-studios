@@ -70,6 +70,37 @@ def cta(b, big=False):
         return f'<span class="soon">{t3(UI["soon"])}</span>'
     return f'<a class="btn{" big" if big else ""}" href="{c[0]}">{t3(c[1:])}</a>'
 
+
+def limg(path, cls=''):
+    """One <img> per language; only the active one is shown (and loaded, being lazy)."""
+    return ''.join(f'<img lang="{l}" class="t {cls}" src="{path.format(l=l)}" alt="" loading="lazy">' for l in L)
+
+def bhead(b, dark):
+    ttl, short, *_ = BRANDS[b]
+    return f'<div class="shh"><p class="eyb">Kudsha Studios</p><h2 class="h2b">{t3(ttl)}</h2><p class="sub">{t3(short)}</p></div>'
+
+def show(b, page=False):
+    """A brand band with real samples, used on the home page and the brand page."""
+    dark = b in ('torah', 'heroes', 'games')
+    ttl, short, long, img, c = BRANDS[b]
+    more = '' if page else f'<a class="lnk" href="/{b}/">{t3(UI["more"])}</a>'
+    acts = f'<div class="acts sha">{cta(b)}{more}</div>'
+    if b == 'torah':
+        phones = ''.join(f'<figure class="ph"><a href="{TORAH}" class="scr">{limg("/assets/app/" + f + "-{l}.webp")}</a><figcaption>{t3(cap)}</figcaption></figure>' for f, cap in SCREENS)
+        chips = ''.join(f'<li>{t3(c3)}</li>' for c3 in TORAH_CHIPS)
+        body = f'<div class="phones">{phones}</div><ul class="chips">{chips}</ul>'
+    elif b == 'films':
+        tiles = ''.join(f'<a class="film" href="{TORAH}/?a=kd-tales">{limg("/assets/films/t" + str(i) + "-{l}.webp")}<span class="fn">{t3(SHOW_UI["tale"])} {i}</span></a>' for i in range(1, 14))
+        body = f'<div class="films" tabindex="0">{tiles}</div>'
+    elif b == 'games':
+        tiles = ''.join(f'<div class="camp"><span class="mono">{E(a)}</span><b>{t3(n)}</b><small>{t3(r)}</small></div>' for a, n, r in CAMPAIGNS)
+        body = f'<div class="camps">{tiles}</div><p class="note">{t3(SHOW_UI["midrash"])}</p>'
+    else:
+        tiles = ''.join(f'<div class="pil"><span class="pd"></span><b>{t3(h)}</b><p>{t3(x)}</p></div>' for h, x in PILLARS[b])
+        body = f'<div class="pils{" solo" if page else ""}">' + ('' if page else f'<div class="pm">{media(b, "m pmed")}</div>') + f'<div class="pl">{tiles}</div></div>'
+    lead = '' if page else f'<p class="slead">{t3(long)}</p>'
+    return f'<section class="band {"dk" if dark else "lt"}" id="s-{b}"><div class="wrap">{"" if page else bhead(b, dark)}{lead}{body}{acts}</div></section>'
+
 def index():
     cards = ''
     for i, *_ in NAV:
@@ -86,6 +117,7 @@ def index():
 <button type="button" id="snd" class="btn ghost">{t3(UI['sound'])}</button></div></div></div></section>
 <section class="wrap sec"><h2 class="h2"><span class="orn-line"><i></i></span>{t3(UI['ours'])}</h2>
 <div class="grid">{cards}</div></section>
+{''.join(show(i) for i, *_ in NAV)}
 <section class="wrap sec pr"><div class="prin"><h2 class="h2s">{t3(UI['principle_h'])}</h2><p>{t3(UI['principle'])}</p><p class="lgs">{t3(UI['langs'])}</p></div></section>
 </main>''' + footer()
 
@@ -97,6 +129,7 @@ def page(b):
 <div class="bt"><p class="eyb">Kudsha Studios</p><h1 class="h1">{t3(ttl)}</h1><p class="sub">{t3(short)}</p>
 <div class="orn-line"><i></i></div><p class="lead">{t3(long)}</p>
 <div class="acts">{cta(b, True)}<a class="lnk" href="/">{t3(UI['back'])}</a></div></div></section>
+{show(b, True)}
 <section class="wrap sec pr"><div class="prin"><h2 class="h2s">{t3(UI['principle_h'])}</h2><p>{t3(UI['principle'])}</p></div></section>
 </main>''' + footer()
 

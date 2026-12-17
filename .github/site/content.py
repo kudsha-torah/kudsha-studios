@@ -63,3 +63,56 @@ BRANDS = {
     'Cinco juegos de PC sobre los patriarcas y líderes del pueblo: Avraham, Yaakov, Yosef, Moshé y David. Cada nivel se construye a partir de los versículos y el Midrash, y el Midrash se marca como Midrash con su fuente.'),
    'games', None),
 }
+
+# Home page showcase ("open tabs"): samples of each brand.
+SHOW_UI = {
+  'screens': ('מבט לתוך האפליקציה', 'A look inside the app', 'Un vistazo a la app'),
+  'films_h': ('שלוש עשרה המעשיות', 'The thirteen tales', 'Los trece cuentos'),
+  'tale': ('מעשייה', 'Tale', 'Cuento'),
+  'in_dev': ('בפיתוח', 'In development', 'En desarrollo'),
+  'campaigns': ('המערכות', 'The campaigns', 'Las campañas'),
+  'midrash': ('המדרש מסומן כמדרש, עם מקורו.', 'Midrash is marked as Midrash, with its source.', 'El Midrash se marca como Midrash, con su fuente.'),
+}
+SCREENS = [  # file, caption
+  ('home', ('דף הבית', 'Home', 'Inicio')),
+  ('siddur', ('הסידור', 'The siddur', 'El sidur')),
+  ('parasha', ('פרשת השבוע', 'Weekly portion', 'Parashá semanal')),
+  ('bavli', ('תלמוד בבלי', 'Talmud Bavli', 'Talmud Bavli')),
+]
+TORAH_CHIPS = [
+  ('סידור מבואר', 'Explained siddur', 'Sidur explicado'),
+  ('פרשת השבוע', 'Weekly portion', 'Parashá semanal'),
+  ('חוק לישראל', 'Chok LeYisrael', 'Jok LeIsrael'),
+  ('הלכה יומית', 'Daily halacha', 'Halajá diaria'),
+  ('משנה', 'Mishnah', 'Mishná'),
+  ('תלמוד בבלי', 'Talmud Bavli', 'Talmud Bavli'),
+  ('חסידות', 'Chassidut', 'Jasidut'),
+  ('מוסר', 'Mussar', 'Musar'),
+  ('סיפורי צדיקים', 'Stories of tzaddikim', 'Historias de tzadikim'),
+  ('תהילים', 'Tehillim', 'Tehilim'),
+]
+PILLARS = {
+ 'heroes': [
+  (('דמויות מן התנ״ך', 'Figures from the Tanakh', 'Figuras del Tanaj'),
+   ('מוצגות בענווה וביראת שמיים, כמו שהן מתוארות בפסוקים ובדברי חז״ל.', 'Shown with humility and fear of Heaven, as the verses and the Sages describe them.', 'Mostradas con humildad y temor del Cielo, como las describen los versículos y los Sabios.')),
+  (('לכל משימה מקור', 'A source for every mission', 'Una fuente para cada misión'),
+   ('כל משימה נשענת על פסוק או על דברי חז״ל, והמקור מוצג לשחקן.', 'Every mission rests on a verse or on the words of the Sages, and the source is shown to the player.', 'Cada misión se apoya en un versículo o en las palabras de los Sabios, y la fuente se muestra al jugador.')),
+  (('לכל המשפחה', 'For the whole family', 'Para toda la familia'),
+   ('בטלפון ובטאבלט, בעברית, באנגלית ובספרדית.', 'On phone and tablet, in Hebrew, English and Spanish.', 'En teléfono y tableta, en hebreo, inglés y español.')),
+ ],
+ 'bricks': [
+  (('מידות לפי המקורות', 'Measurements from the sources', 'Medidas según las fuentes'),
+   ('המידות נלקחות מן הפסוקים ומדברי חז״ל, בקנה מידה אחד וקבוע.', 'Measurements are taken from the verses and the Sages, at one fixed scale.', 'Las medidas se toman de los versículos y de los Sabios, a una escala única y fija.')),
+  (('חוברת הוראות', 'Instruction booklet', 'Manual de instrucciones'),
+   ('בנייה שלב אחר שלב, ברורה לילדים ולהורים.', 'Step-by-step building, clear for children and parents.', 'Construcción paso a paso, clara para niños y padres.')),
+  (('מדריך מקורות', 'Sources guide', 'Guía de fuentes'),
+   ('בכל ערכה מדריך שמסביר מאיזה פסוק ומאיזה מדרש בא כל פרט.', 'Every set has a guide explaining which verse and which Midrash each detail comes from.', 'Cada set trae una guía que explica de qué versículo y de qué Midrash viene cada detalle.')),
+ ],
+}
+CAMPAIGNS = [  # Hebrew initial, name, scope
+  ('א', ('אברהם אבינו', 'Avraham', 'Avraham'), ('בראשית יב–כה', 'Genesis 12–25', 'Génesis 12–25')),
+  ('י', ('יעקב אבינו', 'Yaakov', 'Yaakov'), ('בראשית כה–נ', 'Genesis 25–50', 'Génesis 25–50')),
+  ('י', ('יוסף הצדיק', 'Yosef', 'Yosef'), ('בראשית לז–נ', 'Genesis 37–50', 'Génesis 37–50')),
+  ('מ', ('משה רבנו', 'Moshe', 'Moshé'), ('שמות ב – דברים לד', 'Exodus 2 – Deuteronomy 34', 'Éxodo 2 – Deuteronomio 34')),
+  ('ד', ('דוד המלך', 'King David', 'El rey David'), ('שמואל א טז – מלכים א ב', '1 Samuel 16 – 1 Kings 2', '1 Samuel 16 – 1 Reyes 2')),
+]
