@@ -116,3 +116,9 @@ CAMPAIGNS = [  # Hebrew initial, name, scope
   ('מ', ('משה רבנו', 'Moshe', 'Moshé'), ('שמות ב – דברים לד', 'Exodus 2 – Deuteronomy 34', 'Éxodo 2 – Deuteronomio 34')),
   ('ד', ('דוד המלך', 'King David', 'El rey David'), ('שמואל א טז – מלכים א ב', '1 Samuel 16 – 1 Kings 2', '1 Samuel 16 – 1 Reyes 2')),
 ]
+SERIES_SOON = [
+  ('אגדתא', 'Agadeta', 'Agadeta'),
+  ('תא חזי', 'Ta Chazi', 'Ta Jazí'),
+]
+SHOW_UI['series'] = ('סדרות חדשות', 'New series', 'Nuevas series')
+SHOW_UI['series_soon'] = ('סדרה חדשה · בקרוב', 'New series · Coming soon', 'Nueva serie · Próximamente')

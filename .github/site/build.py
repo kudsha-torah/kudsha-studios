@@ -91,7 +91,8 @@ def show(b, page=False):
         body = f'<div class="phones">{phones}</div><ul class="chips">{chips}</ul>'
     elif b == 'films':
         tiles = ''.join(f'<a class="film" href="{TORAH}/?a=kd-tales">{limg("/assets/films/t" + str(i) + "-{l}.webp")}<span class="fn">{t3(SHOW_UI["tale"])} {i}</span></a>' for i in range(1, 14))
-        body = f'<div class="films" tabindex="0">{tiles}</div>'
+        soon = ''.join(f'<div class="ser"><span class="orn-line"><i></i></span><b>{t3(n)}</b><small>{t3(SHOW_UI["series_soon"])}</small></div>' for n in SERIES_SOON)
+        body = f'<div class="films" tabindex="0">{tiles}</div><h3 class="h3s">{t3(SHOW_UI["series"])}</h3><div class="sers">{soon}</div>'
     elif b == 'games':
         tiles = ''.join(f'<div class="camp"><span class="mono">{E(a)}</span><b>{t3(n)}</b><small>{t3(r)}</small></div>' for a, n, r in CAMPAIGNS)
         body = f'<div class="camps">{tiles}</div><p class="note">{t3(SHOW_UI["midrash"])}</p>'
