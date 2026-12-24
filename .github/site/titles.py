@@ -1,6 +1,6 @@
 """Renders the chiselled gold titles (Bona Nova Bold) used by the site: assets/titles/<id>-<lang>.webp. Needs: Pillow with raqm, numpy, opencv, and the font path."""
 import sys,os,cv2,numpy as np
-sys.path.insert(0,os.environ.get('LETTER','/home/claude/m1')); import letter
+sys.path.insert(0,os.environ.get('LETTER','/home/user/kudsha-games/tools/lettering')); import letter
 from PIL import Image,ImageDraw,ImageFont
 T={ # id: (align, he, en, es)  | = line break, ~ prefix = ivory line
 'h1':('c','~זו התורה שלנו.|בידיים שלכם.','~This is our Torah.|In your hands.','~Esta es nuestra Torá.|En sus manos.'),
@@ -11,6 +11,9 @@ T={ # id: (align, he, en, es)  | = line break, ~ prefix = ivory line
 'box':('s','כל המשפחה|סביב|השולחן.','The family|around|the table.','La familia|en la|mesa.'),
 'bricks':('s','לבנות|את הפסוק.','Build|the verse.','Construir|el versículo.'),
 'pc':('s','להיכנס|לתוך הסיפור.','Step inside|the story.','Entrar|en la historia.'),
+'rooms':('s','בית שלם|של לימוד.','A whole house|of learning.','Toda una casa|de estudio.'),
+'day':('c','ביום|ובלילה.','By day,|by night.','De día|y de noche.'),
+'series':('s','שלוש סדרות|חדשות.','Three|new series.','Tres series|nuevas.'),
 'close':('c','מה שאין לו מקור,|לא נכנס.','What has no source|does not go in.','Lo que no tiene fuente,|no entra.'),
 'p-torah':('s','אפליקציית|קודשא','The Kudsha|app','La app|Kudsha'),'p-heroes':('s','אפליקציית|המשחק','The game|app','La app|de juego'),
 'p-games':('s','משחקי|מחשב','PC|games','Juegos|de PC'),'p-cards':('s','קלפי|קודשא','Kudsha|cards','Cartas|Kudsha'),'p-box':('s','משחקי|קופסה','Board|games','Juegos|de mesa'),'p-bricks':('s','Kudsha|Bricks','Kudsha|Bricks','Kudsha|Bricks')}
@@ -21,6 +24,7 @@ def mask(t,rtl):
 letter.amask=lambda t,size,w,ss,pad: mask(t,letter.RTL)
 out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','assets','titles'); os.makedirs(out,exist_ok=True)
 for k,(al,*tr) in T.items():
+    if sys.argv[1:] and k not in sys.argv[1:]: continue # titles.py <id> ... renders only these
     for lang,s in zip(('he','en','es'),tr):
         letter.RTL=any('א'<=c<='ת' for c in s); L=[]
         for ln in s.split('|'): iv=ln[0]=='~'; L.append(letter.engraved(ln.lstrip('~'),SZ,letter.IVORY if iv else letter.GOLD,shadow=.9))

@@ -8,7 +8,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 PREVIEW = os.environ.get('PREVIEW')
 L = ('he', 'en', 'es'); E = html.escape
 RANGE = {'hebrew': 'U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F', 'latin': 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-200B,U+2011-206F,U+20AC,U+2122'}
-def ff(fam, f, w, sub): return f'@font-face{{font-family:"{fam}";font-weight:{w};font-display:swap;src:url(/assets/fonts/{f}-{sub}-{w}.woff2) format("woff2");unicode-range:{RANGE[sub]}}}'
+def ff(fam, f, w, sub):
+    rg = RANGE[sub].replace('U+0000-00FF', 'U+0000-002F,U+003A-00FF') if f == 'bona' else RANGE[sub]  # Bona Nova has old-style figures; digits come from Frank Ruhl Libre
+    return f'@font-face{{font-family:"{fam}";font-weight:{w};font-display:swap;src:url(/assets/fonts/{f}-{sub}-{w}.woff2) format("woff2");unicode-range:{rg}}}'
 FACES = '\n'.join([ff('Frank Ruhl Libre', 'frl', w, s) for w in (500, 700, 900) for s in RANGE] + [ff('Heebo', 'heebo', w, s) for w in (400, 500, 700) for s in RANGE] + [ff('Bona Nova', 'bona', 700, s) for s in RANGE] + [ff('Cinzel', 'cinzel', 700, 'latin')])
 CSS = open(os.path.join(HERE, 'site.css'), encoding='utf-8').read().replace('FONTFACES', FACES)
 JS = open(os.path.join(HERE, 'site.js'), encoding='utf-8').read()
@@ -90,17 +92,28 @@ def verse():
     vs = ''.join(f'<span lang="{l}" class="t k">' + ' '.join(f'<span class="{k}">{E(x)}</span>' for k, x in WEAVE[l]) + '</span>' for l in L)
     return f'<section class="scn sin">{vid("sinai")}<div class="wrap"><div class="weave"><div class="vs">{vs}</div><div class="wb"><div class="sw" role="group"><button type="button" data-w="1" aria-pressed="true">{t3(WEAVE["on"])}</button><button type="button" data-w="0" aria-pressed="false">{t3(WEAVE["off"])}</button></div><span class="src">{t3(WEAVE["src"])}</span></div></div></div></section>'
 def trio(btn=True):
-    ph = ''.join(f'<div class="phone">{limg("/assets/screens/" + s + "-{l}.webp", 780, 1420)}</div>' for s in ('chok', 'parasha', 'bavli'))
-    gates = ''.join(f'<li>{t3(wh)}</li>' for _, _, wh, _ in TODAY)
+    ph = ''.join(f'<div class="phone">{limg("/assets/screens/" + s + "-{l}.webp", 780, 1420)}</div>' for s in ('home', 'parasha', 'bavli'))
+    gates = ''.join(f'<li>{t3(wh)}</li>' for _, _, wh, _ in TODAY[:4])
     return f'<section class="scn ap">{vid("family")}<div class="wrap"><div>{ttl("app", CINE["app"])}<p class="big">{t3(HERO["sub"])}</p><ul class="gates">{gates}</ul><a class="btn" href="{TORAH}">{t3(OPEN)}</a></div><div class="trio">{ph}</div></div></section>'
 def rail():
     return '<div class="rail" tabindex="0" role="region" aria-label="Sippurei Maasiyot">' + ''.join(f'<a href="{TORAH}/?a=kd-tales">{limg("/assets/films/t" + str(i) + "-{l}.webp", 640, 360)}{t3(SHOW_UI["tale"])} {i}</a>' for i in range(1, 14)) + '</div>'
+def rooms(n):
+    """Picture doors into the app's sections, the same pictures the app uses."""
+    li = ''.join(f'<li><a class="tile" href="{TORAH}/?a={k}"><img src="/assets/rooms/{p}.webp" width="640" height="560" alt="" loading="lazy" decoding="async"><b>{t3(nm)}</b><small>{t3(ln)}</small></a></li>' for p, k, nm, ln in ROOMS[:n])
+    more = f'<a class="lnk" href="/torah/">{t3(UI["more"])}</a>' if n < len(ROOMS) else ''
+    return f'<section class="rooms"><div class="wrap">{ttl("rooms", CINE["rooms"])}<p class="big">{t3(CINE["rooms_p"])}</p><ul class="tiles">{li}</ul>{more}</div></section>'
+def daynight():
+    ph = ''.join(f'<div class="phone">{limg("/assets/screens/" + s + "-{l}.webp", 780, 1420)}</div>' for s in ('home', 'home-night'))
+    return f'<section class="scn dn"><div class="bgs" aria-hidden="true"><img src="/assets/photo/hills-day.webp" width="1600" height="1200" alt="" loading="lazy"><img src="/assets/photo/hills-night.webp" width="1600" height="1200" alt="" loading="lazy"></div><div class="wrap">{ttl("day", CINE["day"])}<p class="big">{t3(CINE["day_p"])}</p><div class="duo">{ph}</div></div></section>'
+def series():
+    li = ''.join(f'<li><img src="/assets/series/{p}.webp" width="960" height="540" alt="" loading="lazy" decoding="async"><h3>{t3(nm)}</h3><p>{t3(src)}</p><p class="soon">{t3(UI["soon"])}</p></li>' for (p, src), nm in zip(SERIES, SERIES_SOON))
+    return f'<section class="series"><div class="wrap">{ttl("series", CINE["series"])}<p class="big">{t3(CINE["series_p"])}</p><ul>{li}</ul></div></section>'
 def cinema():
     return head('Kudsha Studios · זו התורה שלנו. בידיים שלכם.', 'סטודיו קודשא: אפליקציה, סרטים, משחקים, קלפים ולבני בנייה מן המקורות של תורת ישראל. Kudsha Studios: an app, films, games, cards and bricks from the sources of the Torah.', '/', ' class="cine"') + header() + f'''<main id="main">
 <section class="scn op">{vid('hero', True)}<div class="wrap"><img class="emb" src="/assets/studios.webp" width="560" height="900" alt="Kudsha Studios">{ttl('h1', CINE['h'], 'h1', '')}<p class="big">{t3(CINE['sub'])}</p><a class="btn" href="{TORAH}">{t3(OPEN)}</a></div></section>
-{trio()}{verse()}
+{trio()}{verse()}{rooms(8)}
 <section class="scn tl">{vid('tales')}<div><div class="wrap">{ttl('tales', CINE['tales'])}<p class="big" style="margin-bottom:0">{t3(CINE['tales_p'])}</p></div>{rail()}</div></section>
-{gapp()}{side('games', 'pc')}{side('cards', 'cards')}{side('box', 'box')}{side('bricks', 'bricks')}{end()}</main>''' + footer()
+{series()}{gapp()}{side('games', 'pc')}{side('cards', 'cards')}{side('box', 'box')}{side('bricks', 'bricks')}{end()}</main>''' + footer()
 
 SCENE = {'torah': 'family', 'films': 'tales', 'heroes': 'gapp', 'games': 'pc', 'cards': 'cards', 'box': 'box', 'bricks': 'bricks'}
 def points(rows, note=''):
@@ -109,8 +122,8 @@ def gallery(b): return '<section class="gal"><div class="wrap">' + ''.join(f'<im
 def page(b):
     name, short, long, _, c = BRANDS[b]
     act = f'<a class="btn" href="{c[0]}">{t3(c[1:])}</a>' if c else f'<span class="soon">{t3(UI["soon"])}</span>'
-    if b == 'torah': body = trio() + verse() + today() + who() + film()
-    elif b == 'films': body = ''
+    if b == 'torah': body = trio() + verse() + today() + rooms(12) + daynight() + who() + film()
+    elif b == 'films': body = series()
     elif b == 'games': body = points([(n, r) for a, n, r in CAMPAIGNS], f'<p class="nt">{t3(SHOW_UI["midrash"])}</p>')
     elif b == 'heroes': body = gapp().replace('<h2', '<h2') + points(PILLARS[b])
     else: body = points(PILLARS[b]) + (gallery(b) if b in GALLERY else '')
