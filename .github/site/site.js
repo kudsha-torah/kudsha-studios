@@ -11,5 +11,7 @@ if(w){var B=A('.sw button'),show=function(on){w.classList.toggle('off',!on);B.fo
  /* the one authored moment: verse first, then the explanation enters */
  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&w.getBoundingClientRect().top>innerHeight*.9){show(false);var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();setTimeout(function(){if(!touched)show(true)},900)}},{threshold:.55});o.observe(w.querySelector('.vs'))}}
 A('.ti>button').forEach(function(b){b.addEventListener('click',function(){A('.ti').forEach(function(t){var on=t===b.parentNode;t.classList.toggle('on',on);t.firstElementChild.setAttribute('aria-expanded',on)})})});
+A('.scn .vd').forEach(function(x){if(matchMedia('(prefers-reduced-motion:reduce)').matches){x.removeAttribute('autoplay');x.pause();return}if('IntersectionObserver' in window)new IntersectionObserver(function(e){e[0].isIntersecting?x.play().catch(function(){}):x.pause()},{rootMargin:'200px'}).observe(x)});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches)A('h2.rv').forEach(function(h){if(h.getBoundingClientRect().top<innerHeight)return;h.classList.add('pre');var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){h.classList.remove('pre');o.disconnect()}},{threshold:.2});o.observe(h)});
 set(pick());var on=D.querySelector('.nv.on');if(on&&innerWidth<900)on.parentNode.scrollLeft=on.offsetLeft-60;
 })();

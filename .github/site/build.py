@@ -19,7 +19,7 @@ def t3(tr, cls=''):
 def pic(name, w, h, alt=''): return f'<img src="/assets/photo/{name}.webp" width="{w}" height="{h}" alt="{E(alt)}" loading="lazy" decoding="async">'
 def limg(path, w, h): return ''.join(f'<img lang="{l}" class="t k" src="{path.format(l=l)}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">' for l in L)
 
-def head(title, desc, path):
+def head(title, desc, path, cls=''):
     return f'''<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
@@ -29,7 +29,7 @@ def head(title, desc, path):
 <meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{SITE}/assets/og.jpg"><meta property="og:url" content="{SITE}{path}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/frl-hebrew-900.woff2" as="font" type="font/woff2" crossorigin>
-<style>{CSS}</style></head><body><a class="skip" href="#main">{t3(SKIP)}</a>'''
+<style>{CSS}</style></head><body{cls}><a class="skip" href="#main">{t3(SKIP)}</a>'''
 
 def header(active=''):
     nav = ''.join(f'<a href="/{i}/" class="nv{" on" if i == active else ""}"{" aria-current=page" if i == active else ""}>{t3((he, en, es))}</a>' for i, he, en, es in NAV)
@@ -70,6 +70,22 @@ def index():
 <section class="studio"><div class="wrap"><h2>{t3(STUDIO_H)}</h2>{srow('heroes', 'game')}{srow('games', 'pc')}</div></section>
 {closing()}</main>''' + footer()
 
+def vid(n, eager=False): return f'<video class="vd" muted loop playsinline {"autoplay preload=auto" if eager else "preload=none"} poster="/video/scene/{n}.jpg" aria-hidden="true" tabindex="-1"><source src="/video/scene/{n}.mp4" type="video/mp4"></video>'
+def cinema():
+    h1 = ''.join(f'<span lang="{l}" class="t k"><span class="l1">{E(CINE["h"][i][0])}</span><span class="au">{E(CINE["h"][i][1])}</span></span>' for i, l in enumerate(L))
+    vs = ''.join(f'<span lang="{l}" class="t k">' + ' '.join(f'<span class="{k}">{E(x)}</span>' for k, x in WEAVE[l]) + '</span>' for l in L)
+    ph = ''.join(f'<div class="phone">{limg("/assets/screens/" + s + "-{l}.webp", 780, 1420)}</div>' for s in ('chok', 'parasha', 'bavli'))
+    gates = ''.join(f'<li>{t3(wh)}</li>' for _, _, wh, _ in TODAY)
+    tl = ''.join(f'<a href="{TORAH}/?a=kd-tales">{limg("/assets/films/t" + str(i) + "-{l}.webp", 640, 360)}{t3(SHOW_UI["tale"])} {i}</a>' for i in range(1, 14))
+    au = lambda t: f'<h2 class="rv"><span class="au">{t3(t)}</span></h2>'
+    side = lambda b, k: f'<section class="scn s{" gm" if k == "game" else ""}">{vid(k)}<div class="wrap">{au(CINE[k])}<p class="big">{t3(CINE[k + "_p"])}</p><p class="soon">{t3(UI["soon"])}</p><a class="lnk" href="/{b}/">{t3(UI["more"])}</a></div></section>'
+    return head('קודשא · זו התורה שלנו. בידיים שלכם.', 'סטודיו קודשא: סיפורים, לימוד ומשחק מן המקורות של תורת ישראל. Kudsha Studios: stories, learning and play from the sources of the Torah.', '/', ' class="cine"') + header() + f'''<main id="main">
+<section class="scn op">{vid('hero', True)}<div class="wrap"><img class="emb" src="/assets/emblem.webp" alt=""><h1>{h1}</h1><p class="big">{t3(CINE['sub'])}</p><a class="btn" href="{TORAH}">{t3(OPEN)}</a></div></section>
+<section class="scn ap">{vid('family')}<div class="wrap"><div>{au(CINE['app'])}<p class="big">{t3(HERO['sub'])}</p><ul class="gates">{gates}</ul><a class="btn" href="{TORAH}">{t3(OPEN)}</a></div><div class="trio">{ph}</div></div></section>
+<section class="scn sin">{vid('sinai')}<div class="wrap"><div class="weave"><div class="vs">{vs}</div><div class="wb"><div class="sw" role="group"><button type="button" data-w="1" aria-pressed="true">{t3(WEAVE['on'])}</button><button type="button" data-w="0" aria-pressed="false">{t3(WEAVE['off'])}</button></div><span class="src">{t3(WEAVE['src'])}</span></div></div></div></section>
+<section class="scn tl">{vid('tales')}<div><div class="wrap">{au(CINE['tales'])}<p class="big" style="margin-bottom:0">{t3(CINE['tales_p'])}</p></div><div class="rail" tabindex="0" role="region" aria-label="Sippurei Maasiyot">{tl}</div></div></section>
+{side('heroes', 'game')}{side('games', 'pc')}{closing().replace('<h2>', '<h2 class="rv au">')}</main>''' + footer()
+
 HEROIMG = {'torah': 'sefer', 'films': None, 'heroes': 'game', 'games': 'pc', 'bricks': None}
 def page(b):
     ttl, short, long, _, c = BRANDS[b]; im = HEROIMG[b]
@@ -90,7 +106,7 @@ def put(path, s):
         for i in list(BRANDS): s = s.replace(f'{up or "./"}{i}/"', f'{up or "./"}{i}/index.html"')
         s = s.replace('class="brand"', 'class="brand"').replace(f'href="{up or "./"}"', f'href="{up or "./"}index.html"').replace('name="description"', 'name="robots" content="noindex"><meta name="description"')
     base = PREVIEW or ROOT; f = os.path.join(base, path); os.makedirs(os.path.dirname(f) or '.', exist_ok=True); open(f, 'w', encoding='utf-8').write(s)
-put('index.html', index())
+put('index.html', cinema())
 for b in BRANDS: put(f'{b}/index.html', page(b))
 if not PREVIEW:
     w = lambda n, s: open(os.path.join(ROOT, n), 'w', encoding='utf-8').write(s)

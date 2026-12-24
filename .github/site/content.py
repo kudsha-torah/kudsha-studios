@@ -165,3 +165,16 @@ CLOSE = ('מה שאין לו מקור, לא נכנס.', 'What has no source does
 CLOSE_P = ('כל דמות, מקום, חפץ וסיפור נבנים מתוך פסוקי התנ״ך, דברי חז״ל וההלכה, עם ציון המקור.', 'Every figure, place, object and story is built from the verses of Tanakh, the words of the Sages and halacha, with its source noted.', 'Cada figura, lugar, objeto e historia se construye a partir de los versículos del Tanaj, las palabras de los Sabios y la halajá, con su fuente indicada.')
 OPEN = ('כניסה לאפליקציה', 'Open the app', 'Abrir la app')
 SKIP = ('דילוג לתוכן', 'Skip to content', 'Saltar al contenido')
+
+# ---- cinematic home (24 Dec, second direction) ----
+CINE = {
+  'h': (('זו התורה שלנו.', 'בידיים שלכם.'), ('This is our Torah.', 'In your hands.'), ('Esta es nuestra Torá.', 'En sus manos.')),
+  'sub': ('סיפורים, לימוד ומשחק, מן המקורות של תורת ישראל', 'Stories, learning and play, from the sources of the Torah', 'Historias, estudio y juego, desde las fuentes de la Torá'),
+  'app': ('פתאום מבינים.', 'Suddenly, it makes sense.', 'De pronto, se entiende.'),
+  'tales': ('סיפורי מעשיות', 'Sippurei Maasiyot', 'Sippurei Maasiyot'),
+  'tales_p': ('שלוש עשרה המעשיות של רבי נחמן מברסלב, בסרטים, עם הביאור.', 'The thirteen tales of Rebbe Nachman of Breslov, on film, with the explanation.', 'Los trece cuentos del Rebe Najman de Breslov, en película, con la explicación.'),
+  'game': ('אוספים, לומדים, משחקים.', 'Collect, learn, play.', 'Coleccionar, aprender, jugar.'),
+  'game_p': ('אפליקציית המשחק, עם דמויות מן התנ״ך ומקור לכל משימה.', 'The game app, with figures from the Tanakh and a source for every mission.', 'La app de juego, con figuras del Tanaj y una fuente para cada misión.'),
+  'pc_p': ('משחקי מחשב. חמש מערכות מן התנ״ך: אברהם, יעקב, יוסף, משה ודוד.', 'PC games. Five campaigns from the Tanakh: Avraham, Yaakov, Yosef, Moshe and David.', 'Juegos de PC. Cinco campañas del Tanaj: Avraham, Yaakov, Yosef, Moshé y David.'),
+  'pc': ('להיכנס לתוך הסיפור.', 'Step inside the story.', 'Entrar en la historia.'),
+}
