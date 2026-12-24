@@ -36,9 +36,9 @@ UI = {
 BRANDS = {
  'torah': (('אפליקציית קודשא', 'The Kudsha app', 'La app Kudsha'),
    ('אפליקציה ללימוד תורה, בכל יום', 'A Torah learning app, every day', 'Una app para estudiar Torá, cada día'),
-   ('סידור מבואר, פרשת השבוע עם המפרשים, חוק לישראל, הלכה יומית, משנה וגמרא בביאור משולב, חסידות, מוסר, סיפורי צדיקים וכלים לבית היהודי. הכול בעיצוב אחד, ופועל גם בטלפון וגם במחשב.',
-    'An explained siddur, the weekly portion with its commentators, Chok LeYisrael, daily halacha, Mishnah and Gemara with a woven explanation, Chassidut, mussar, stories of tzaddikim and tools for the Jewish home. All in one design, on phone and computer.',
-    'Un sidur explicado, la parashá semanal con sus comentaristas, Jok LeIsrael, halajá diaria, Mishná y Guemará con explicación entrelazada, jasidut, musar, historias de tzadikim y herramientas para el hogar judío. Todo en un mismo diseño, en el teléfono y en la computadora.'),
+   ('סידור מבואר, פרשת השבוע עם המפרשים, חוק לישראל, הלכה יומית, משנה וגמרא בביאור משולב, חסידות, מוסר, הלכה לבית, מסע לימוד אישי ושיעורים לאבא ולבן. הכול בעיצוב אחד, ביום ובלילה, בטלפון ובמחשב.',
+    'An explained siddur, the weekly portion with its commentators, Chok LeYisrael, daily halacha, Mishnah and Gemara with a woven explanation, Chassidut, mussar, halacha for the home, a personal learning journey and lessons for father and son. All in one design, by day and by night, on phone and computer.',
+    'Un sidur explicado, la parashá semanal con sus comentaristas, Jok LeIsrael, halajá diaria, Mishná y Guemará con explicación entrelazada, jasidut, musar, halajá para el hogar, un viaje de estudio personal y clases para padre e hijo. Todo en un mismo diseño, de día y de noche, en el teléfono y en la computadora.'),
    'torah.jpg', (TORAH, 'כניסה לאפליקציה', 'Open the app', 'Abrir la app')),
  'films': (('סרטים', 'Films', 'Películas'),
    ('סיפורי מעשיות של רבי נחמן מברסלב', 'The tales of Rebbe Nachman of Breslov', 'Los cuentos del Rebe Najman de Breslov'),
@@ -143,6 +143,7 @@ CAMPAIGNS = [  # Hebrew initial, name, scope
 SERIES_SOON = [
   ('אגדתא', 'Agadeta', 'Agadeta'),
   ('תא חזי', 'Ta Chazi', 'Ta Jazí'),
+  ('הירושלמי', 'HaYerushalmi', 'HaYerushalmi'),
 ]
 SHOW_UI['series'] = ('סדרות חדשות', 'New series', 'Nuevas series')
 SHOW_UI['series_soon'] = ('סדרה חדשה · בקרוב', 'New series · Coming soon', 'Nueva serie · Próximamente')
@@ -173,7 +174,13 @@ TODAY = [  # screen, moment, what, text
   ('parasha', ('לקראת שבת', 'Toward Shabbat', 'Hacia Shabat'), ('פרשת השבוע', 'The weekly parasha', 'La parashá semanal'),
    ('שניים מקרא ואחד תרגום, המפרשים, ורעיונות לשולחן שבת.', 'The parasha twice with Targum Onkelos, the commentators, and ideas for the Shabbat table.', 'La parashá dos veces con Targum Onkelos, los comentaristas e ideas para la mesa de Shabat.')),
   ('bavli', ('בחברותא', 'With a study partner', 'Con un compañero'), ('תלמוד בבלי', 'Talmud Bavli', 'Talmud Bavli'),
-   ('כל מסכתות הש״ס, ופרקים מבוארים בצורת הדף.', 'Every tractate of the Talmud, and explained chapters in daf form.', 'Todos los tratados del Talmud, y capítulos explicados en formato de daf.')),
+   ('כל מסכתות הש״ס, דף אחר דף. סדר מועד וסדר נשים כבר בביאור משולב.', 'Every tractate of the Talmud, page by page. Seder Moed and Seder Nashim already have the woven explanation.', 'Todos los tratados del Talmud, página por página. Seder Moed y Seder Nashim ya tienen la explicación entrelazada.')),
+  ('game', ('כשיש כמה דקות', 'With a few minutes', 'Con unos minutos'), ('מסע הלימוד', 'The Learning Journey', 'El viaje de estudio'),
+   ('עונים מה המטרה, ומקבלים מסלול אישי של שיעורים קצרים ותרגול.', 'Say what your goal is, and get a personal path of short lessons and practice.', 'Diga cuál es su objetivo y reciba un camino personal de clases breves y práctica.')),
+  ('quick', ('כשיש שאלה', 'When a question comes up', 'Cuando surge una pregunta'), ('הלכות מהירות', 'Quick Halacha', 'Halajá rápida'),
+   ('תשובות קצרות לשאלות הנפוצות ביותר, עם המקורות.', 'Short answers to the most common questions, with the sources.', 'Respuestas breves a las preguntas más frecuentes, con las fuentes.')),
+  ('banim', ('עם הילדים', 'With the children', 'Con los niños'), ('והגדת לבנך', 'Tell Your Child', 'Le contarás a tu hijo'),
+   ('שיעורים קצרים לאבא ולבן, לפי הגיל: סיפור, מקור, לקח ומעשה.', 'Short lessons for a father and son, by age: a story, a source, a lesson and something to do.', 'Clases breves para padre e hijo, según la edad: un relato, una fuente, una enseñanza y una acción.')),
 ]
 ALSO = ('ויש גם הלכה יומית, משנה, חסידות, מוסר, תהילים וסיפורי צדיקים.', 'There is also daily halacha, Mishnah, Chassidut, mussar, Tehillim and stories of tzaddikim.', 'También hay halajá diaria, Mishná, jasidut, musar, Tehilim e historias de tzadikim.')
 WHO_H = ('למי זה', 'Who it is for', 'Para quién es')
@@ -213,3 +220,33 @@ CINE.update({
   'bricks_p': ('Kudsha Bricks. ערכות לבני בנייה לפי המידות והפרטים שבפסוקים.', 'Kudsha Bricks. Building sets by the measurements and details in the verses.', 'Kudsha Bricks. Sets de construcción según las medidas y los detalles de los versículos.'),
 })
 GALLERY = {'cards': ['cards1', 'cards2'], 'box': ['box1', 'box2', 'box3'], 'bricks': ['bricks1', 'bricks2', 'bricks3']}
+
+
+# ---- 24 Dec 2026 update: the app as it is now, the three new film series ----
+CINE.update({
+  'rooms': ('בית שלם של לימוד.', 'A whole house of learning.', 'Toda una casa de estudio.'),
+  'rooms_p': ('כל דלת נפתחת למדור אחר. לוחצים, ונכנסים.', 'Every door opens to another section. Tap, and walk in.', 'Cada puerta abre otra sección. Toque y entre.'),
+  'day': ('ביום ובלילה.', 'By day, by night.', 'De día y de noche.'),
+  'day_p': ('האפליקציה מוארת ביום ורגועה בלילה, לפי שעות הזריחה והשקיעה. ואפשר גם לבחור לבד.', 'The app is bright by day and calm by night, following sunrise and sunset. You can also choose for yourself.', 'La app es luminosa de día y serena de noche, según la salida y la puesta del sol. También puede elegir usted.'),
+  'series': ('שלוש סדרות חדשות.', 'Three new series.', 'Tres series nuevas.'),
+  'series_p': ('סיפורי חז״ל והזוהר, בסרטים עם קריינות בעברית, באנגלית ובספרדית.', 'Stories of the Sages and the Zohar, on film, narrated in Hebrew, English and Spanish.', 'Relatos de los Sabios y del Zóhar, en película, narrados en hebreo, inglés y español.'),
+})
+SERIES = [  # picture, name (SERIES_SOON), source
+  ('agadta', ('מן התלמוד הבבלי', 'From the Talmud Bavli', 'Del Talmud Bavli')),
+  ('tachazi', ('מספר הזוהר', 'From the Zohar', 'Del Zóhar')),
+  ('yerushalmi', ('מן התלמוד הירושלמי', 'From the Talmud Yerushalmi', 'Del Talmud Yerushalmi')),
+]
+ROOMS = [  # picture, app section key, name, line. The first eight are also on the home page.
+  ('game', 'G19ZBLcTYMmTgjQ4sBX9k4', ('מסע הלימוד', 'The Learning Journey', 'El viaje de estudio'), ('מסלול אישי, צעד אחר צעד', 'A personal path, step by step', 'Un camino personal, paso a paso')),
+  ('basis', 'kd-basis', ('הלכות בסיס', 'Halacha Basics', 'Halajá básica'), ('לומדים הלכה, חדר אחר חדר', 'Learning halacha, room by room', 'Halajá, habitación por habitación')),
+  ('banim', 'kd-banim', ('והגדת לבנך', 'Tell Your Child', 'Le contarás a tu hijo'), ('שיעורים קצרים לאבא ולבן', 'Short lessons for father and son', 'Clases breves para padre e hijo')),
+  ('quick', 'kd-quick', ('הלכות מהירות', 'Quick Halacha', 'Halajá rápida'), ('שאלה, תשובה קצרה ומקור', 'A question, a short answer, a source', 'Pregunta, respuesta breve y fuente')),
+  ('bircat', '32KN12diHyNQx6uXwn1GyM', ('ברכת המזון', 'Birkat HaMazon', 'Birkat Hamazón'), ('עם התוספות לפי היום', 'With the additions for the day', 'Con los añadidos del día')),
+  ('gedolim', 'kd-gedolim', ('גדולי הדורות', 'Giants of the Generations', 'Los grandes de las generaciones'), ('מי היה, ובאיזה סדר ללמוד', 'Who he was, and where to begin', 'Quién fue y por dónde empezar')),
+  ('nashim', 'kd-nashim', ('לבת ישראל', 'For Women', 'Para mujeres'), ('לימוד קצר לכל יום', 'A short study for each day', 'Un estudio breve para cada día')),
+  ('tehillim', 'kd-tehillim', ('תהילים', 'Tehillim', 'Tehilim'), ('עם פירוש רש״י', 'With Rashi’s commentary', 'Con el comentario de Rashi')),
+  ('halacha', 'S17qyvJT8cQAY68eSVSf7D', ('הלכות מבוארות', 'Explained Halacha', 'Halajá explicada'), ('שולחן ערוך ונושאי כליו', 'Shulchan Aruch and its commentators', 'Shulján Aruj y sus comentaristas')),
+  ('mishnah', 'MKXZD5QzvLTXJ57FK6BEJr', ('משנה', 'Mishnah', 'Mishná'), ('שישה סדרי משנה', 'The six orders of the Mishnah', 'Los seis órdenes de la Mishná')),
+  ('ancient', 'G9TrNYBqTDBxJiRYMCJnrB', ('ספרים עתיקים', 'Ancient Books', 'Libros antiguos'), ('ספר יצירה, הבהיר והקנה', 'Sefer Yetzirah, Bahir and Kanah', 'Séfer Yetzirá, Bahir y Kaná')),
+  ('shiurim', 'kd-shiurim', ('שיעורים לשמיעה', 'Lessons to Listen', 'Clases para escuchar'), ('לשמוע תורה בדרך', 'Hear Torah on the way', 'Escuchar Torá en el camino')),
+]
