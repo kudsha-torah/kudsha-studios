@@ -8,6 +8,9 @@ NAV = [  # id, he, en, es
     ('films', 'סרטים', 'Films', 'Películas'),
     ('heroes', 'אפליקציית המשחק', 'Game app', 'App de juego'),
     ('games', 'משחקי מחשב', 'PC games', 'Juegos de PC'),
+    ('cards', 'קלפים', 'Cards', 'Cartas'),
+    ('box', 'משחקי קופסה', 'Board games', 'Juegos de mesa'),
+    ('bricks', 'לבני בנייה', 'Bricks', 'Bloques'),
 ]
 
 UI = {
@@ -61,6 +64,18 @@ BRANDS = {
     'Five PC games about the fathers and leaders of the nation: Avraham, Yaakov, Yosef, Moshe and David. Every level is built from the verses and the Midrash, and Midrash is marked as Midrash with its source.',
     'Cinco juegos de PC sobre los patriarcas y líderes del pueblo: Avraham, Yaakov, Yosef, Moshé y David. Cada nivel se construye a partir de los versículos y el Midrash, y el Midrash se marca como Midrash con su fuente.'),
    'games', None),
+ 'cards': (('קלפי קודשא', 'Kudsha cards', 'Cartas Kudsha'),
+   ('293 קלפים מן התנ״ך ומדברי חז״ל', '293 cards from the Tanakh and the Sages', '293 cartas del Tanaj y de los Sabios'),
+   ('סדרת קלפים לאיסוף, למשחק וללימוד: דמויות, ניסיונות וכוחות מן התנ״ך ומדברי חז״ל. אותם קלפים נמצאים גם באפליקציית המשחק.',
+    'A card series to collect, play and learn: figures, trials and strengths from the Tanakh and the words of the Sages. The same cards are also in the game app.',
+    'Una serie de cartas para coleccionar, jugar y aprender: figuras, pruebas y fuerzas del Tanaj y de las palabras de los Sabios. Las mismas cartas están también en la app de juego.'),
+   'cards', None),
+ 'box': (('משחקי קופסה', 'Board games', 'Juegos de mesa'),
+   ('שישה עשר משחקים לשולחן המשפחה', 'Sixteen games for the family table', 'Dieciséis juegos para la mesa familiar'),
+   ('נחלה, ימין ושמאל, המסע לארץ, שבע השנים, עשרה ניסיונות ועוד. כל משחק יוצא מן הפסוקים, ובחוברת החוקים יש דף מקורות.',
+    'Nachalah, Yamin uSmol, The Journey to the Land, The Seven Years, Ten Trials and more. Every game grows out of the verses, and the rulebook has a sources page.',
+    'Najalá, Yamín uSmol, El viaje a la Tierra, Los siete años, Diez pruebas y más. Cada juego nace de los versículos, y el reglamento incluye una página de fuentes.'),
+   'box', None),
 }
 
 # Home page showcase ("open tabs"): samples of each brand.
@@ -91,6 +106,16 @@ TORAH_CHIPS = [
   ('תהילים', 'Tehillim', 'Tehilim'),
 ]
 PILLARS = {
+ 'cards': [
+  (('לאסוף', 'Collect', 'Coleccionar'), ('דמויות, כוחות, ניסיונות וקלפי זהב מיוחדים, בכל תקופות התנ״ך.', 'Figures, strengths, trials and special gold cards, across all the periods of the Tanakh.', 'Figuras, fuerzas, pruebas y cartas de oro especiales, de todas las épocas del Tanaj.')),
+  (('לשחק', 'Play', 'Jugar'), ('משחק לשני שחקנים, עם חוברת חוקים ברורה.', 'A game for two players, with a clear rulebook.', 'Un juego para dos jugadores, con un reglamento claro.')),
+  (('ללמוד', 'Learn', 'Aprender'), ('להכיר את הסיפור והמידה שמאחורי כל דמות.', 'Get to know the story and the character trait behind every figure.', 'Conocer la historia y la cualidad detrás de cada figura.')),
+ ],
+ 'box': [
+  (('נחלה', 'Nachalah', 'Najalá'), ('ההתיישבות בארץ ישראל, על מפה של נחלות השבטים.', 'Settling the Land of Israel, on a map of the tribes’ portions.', 'El asentamiento en la Tierra de Israel, sobre un mapa de las porciones de las tribus.')),
+  (('ימין ושמאל', 'Yamin uSmol', 'Yamín uSmol'), ('אברהם ולוט נפרדים בדרך, ״אם השמאל ואימנה״ (בראשית יג, ט).', 'Avraham and Lot part ways: “if to the left, I will go right” (Bereshit 13:9).', 'Avraham y Lot se separan: «si a la izquierda, yo iré a la derecha» (Bereshit 13:9).')),
+  (('דבר יום ביומו', 'Dvar Yom beYomo', 'Dvar Yom beYomó'), ('לקט המן במדבר, יום אחר יום (שמות טז, ד).', 'Gathering the manna in the desert, day by day (Shemot 16:4).', 'La recolección del maná en el desierto, día a día (Shemot 16:4).')),
+ ],
  'heroes': [
   (('דמויות מן התנ״ך', 'Figures from the Tanakh', 'Figuras del Tanaj'),
    ('מוצגות בענווה וביראת שמיים, כמו שהן מתוארות בפסוקים ובדברי חז״ל.', 'Shown with humility and fear of Heaven, as the verses and the Sages describe them.', 'Mostradas con humildad y temor del Cielo, como las describen los versículos y los Sabios.')),
@@ -178,3 +203,13 @@ CINE = {
   'pc_p': ('משחקי מחשב. חמש מערכות מן התנ״ך: אברהם, יעקב, יוסף, משה ודוד.', 'PC games. Five campaigns from the Tanakh: Avraham, Yaakov, Yosef, Moshe and David.', 'Juegos de PC. Cinco campañas del Tanaj: Avraham, Yaakov, Yosef, Moshé y David.'),
   'pc': ('להיכנס לתוך הסיפור.', 'Step inside the story.', 'Entrar en la historia.'),
 }
+
+CINE.update({
+  'cards': ('לאסוף. להכיר. ללמוד.', 'Collect. Discover. Learn.', 'Coleccionar. Conocer. Aprender.'),
+  'cards_p': ('קלפי קודשא. 293 קלפים מן התנ״ך ומדברי חז״ל.', 'Kudsha cards. 293 cards from the Tanakh and the words of the Sages.', 'Cartas Kudsha. 293 cartas del Tanaj y de las palabras de los Sabios.'),
+  'box': ('כל המשפחה סביב השולחן.', 'The family around the table.', 'La familia en la mesa.'),
+  'box_p': ('שישה עשר משחקי קופסה שיוצאים מן הפסוקים.', 'Sixteen board games that grow out of the verses.', 'Dieciséis juegos de mesa que nacen de los versículos.'),
+  'bricks': ('לבנות את הפסוק.', 'Build the verse.', 'Construir el versículo.'),
+  'bricks_p': ('Kudsha Bricks. ערכות לבני בנייה לפי המידות והפרטים שבפסוקים.', 'Kudsha Bricks. Building sets by the measurements and details in the verses.', 'Kudsha Bricks. Sets de construcción según las medidas y los detalles de los versículos.'),
+})
+GALLERY = {'cards': ['cards1', 'cards2'], 'box': ['box1', 'box2', 'box3'], 'bricks': ['bricks1', 'bricks2', 'bricks3']}

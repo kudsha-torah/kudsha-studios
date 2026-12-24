@@ -9,7 +9,7 @@ PREVIEW = os.environ.get('PREVIEW')
 L = ('he', 'en', 'es'); E = html.escape
 RANGE = {'hebrew': 'U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F', 'latin': 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-200B,U+2011-206F,U+20AC,U+2122'}
 def ff(fam, f, w, sub): return f'@font-face{{font-family:"{fam}";font-weight:{w};font-display:swap;src:url(/assets/fonts/{f}-{sub}-{w}.woff2) format("woff2");unicode-range:{RANGE[sub]}}}'
-FACES = '\n'.join([ff('Frank Ruhl Libre', 'frl', w, s) for w in (500, 700, 900) for s in RANGE] + [ff('Heebo', 'heebo', w, s) for w in (400, 500, 700) for s in RANGE] + [ff('Cinzel', 'cinzel', 700, 'latin')])
+FACES = '\n'.join([ff('Frank Ruhl Libre', 'frl', w, s) for w in (500, 700, 900) for s in RANGE] + [ff('Heebo', 'heebo', w, s) for w in (400, 500, 700) for s in RANGE] + [ff('Bona Nova', 'bona', 700, s) for s in RANGE] + [ff('Cinzel', 'cinzel', 700, 'latin')])
 CSS = open(os.path.join(HERE, 'site.css'), encoding='utf-8').read().replace('FONTFACES', FACES)
 JS = open(os.path.join(HERE, 'site.js'), encoding='utf-8').read()
 
@@ -28,19 +28,19 @@ def head(title, desc, path, cls=''):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Kudsha Studios"><meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{SITE}/assets/og.jpg"><meta property="og:url" content="{SITE}{path}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/assets/fonts/frl-hebrew-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bona-hebrew-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}</style></head><body{cls}><a class="skip" href="#main">{t3(SKIP)}</a>'''
 
 def header(active=''):
     nav = ''.join(f'<a href="/{i}/" class="nv{" on" if i == active else ""}"{" aria-current=page" if i == active else ""}>{t3((he, en, es))}</a>' for i, he, en, es in NAV)
     langs = ''.join(f'<button type="button" data-l="{l}" aria-label="{n}">{s}</button>' for l, s, n in (('he', 'עב', 'עברית'), ('en', 'EN', 'English'), ('es', 'ES', 'Español')))
-    return f'<header class="top"><div class="wrap hd"><a href="/" class="brand" aria-label="Kudsha Studios"><img src="/assets/emblem.webp" width="42" height="42" alt=""><b>KUDSHA</b></a><nav class="nav" aria-label="Kudsha">{nav}</nav><div class="lg" role="group" aria-label="Language">{langs}</div></div></header>'
+    return f'<header class="top"><div class="wrap hd"><a href="/" class="brand" aria-label="Kudsha Studios"><img src="/assets/emblem.webp" width="42" height="42" alt=""><b>KUDSHA<i>STUDIOS</i></b></a><nav class="nav" aria-label="Kudsha">{nav}</nav><div class="lg" role="group" aria-label="Language">{langs}</div></div></header>'
 
 def closing():
     return f'''<section class="close"><div class="wrap"><h2>{t3(CLOSE)}</h2><p>{t3(CLOSE_P)}</p>
 <div class="acts"><a class="btn" href="{TORAH}">{t3(OPEN)}</a><a class="lnk" href="{WA}" rel="noopener">{t3(UI['contact'])}</a></div></div></section>'''
 def footer():
-    nav = ''.join(f'<a href="/{i}/">{t3((he, en, es))}</a>' for i, he, en, es in NAV) + f'<a href="/bricks/">Kudsha Bricks</a>'
+    nav = ''.join(f'<a href="/{i}/">{t3((he, en, es))}</a>' for i, he, en, es in NAV)
     return f'<footer class="ft"><div class="wrap"><span>© Kudsha Studios</span><nav>{nav}</nav></div></footer><script>{JS}</script></body></html>'
 
 def weave():
@@ -70,33 +70,55 @@ def index():
 <section class="studio"><div class="wrap"><h2>{t3(STUDIO_H)}</h2>{srow('heroes', 'game')}{srow('games', 'pc')}</div></section>
 {closing()}</main>''' + footer()
 
+from PIL import Image as _I
+def ttl(k, tr, tag='h2', cls='rv'):
+    im = ''
+    for i, l in enumerate(L):
+        w, h = _I.open(os.path.join(ROOT, 'assets', 'titles', f'{k}-{l}.webp')).size
+        im += f'<img lang="{l}" class="t k tt" style="--w:{w}" src="/assets/titles/{k}-{l}.webp" width="{w}" height="{h}" alt="{E(tr[i] if isinstance(tr[i], str) else " ".join(tr[i]))}">'
+    return f'<{tag} class="{cls}">{im}</{tag}>'
 def vid(n, eager=False): return f'<video class="vd" muted loop playsinline {"autoplay preload=auto" if eager else "preload=none"} poster="/video/scene/{n}.jpg" aria-hidden="true" tabindex="-1"><source src="/video/scene/{n}.mp4" type="video/mp4"></video>'
-def cinema():
-    h1 = ''.join(f'<span lang="{l}" class="t k"><span class="l1">{E(CINE["h"][i][0])}</span><span class="au">{E(CINE["h"][i][1])}</span></span>' for i, l in enumerate(L))
+def gapp():
+    ph = ''.join(f'<div class="phone">{limg("/assets/screens/g-" + s + "-{l}.webp", 780, 1420)}</div>' for s in ('miriam', 'ruth', 'noah'))
+    return f'<section class="scn ap ga">{vid("gapp")}<div class="wrap"><div>{ttl("game", CINE["game"])}<p class="big">{t3(CINE["game_p"])}</p><p class="soon">{t3(UI["soon"])}</p><a class="lnk" href="/heroes/">{t3(UI["more"])}</a></div><div class="trio">{ph}</div></div></section>'
+def side(b, k, more=True):
+    return f'<section class="scn s{" pr" if k in GALLERY else ""}">{vid(k)}<div class="wrap">{ttl(k, CINE[k])}<p class="big">{t3(CINE[k + "_p"])}</p><p class="soon">{t3(UI["soon"])}</p><a class="lnk" href="/{b}/">{t3(UI["more"])}</a></div></section>'
+def end():
+    return f'''<section class="close"><div class="wrap">{ttl('close', CLOSE)}<p>{t3(CLOSE_P)}</p>
+<div class="acts"><a class="btn" href="{TORAH}">{t3(OPEN)}</a><a class="lnk" href="{WA}" rel="noopener">{t3(UI['contact'])}</a></div></div></section>'''
+def verse():
     vs = ''.join(f'<span lang="{l}" class="t k">' + ' '.join(f'<span class="{k}">{E(x)}</span>' for k, x in WEAVE[l]) + '</span>' for l in L)
+    return f'<section class="scn sin">{vid("sinai")}<div class="wrap"><div class="weave"><div class="vs">{vs}</div><div class="wb"><div class="sw" role="group"><button type="button" data-w="1" aria-pressed="true">{t3(WEAVE["on"])}</button><button type="button" data-w="0" aria-pressed="false">{t3(WEAVE["off"])}</button></div><span class="src">{t3(WEAVE["src"])}</span></div></div></div></section>'
+def trio(btn=True):
     ph = ''.join(f'<div class="phone">{limg("/assets/screens/" + s + "-{l}.webp", 780, 1420)}</div>' for s in ('chok', 'parasha', 'bavli'))
     gates = ''.join(f'<li>{t3(wh)}</li>' for _, _, wh, _ in TODAY)
-    tl = ''.join(f'<a href="{TORAH}/?a=kd-tales">{limg("/assets/films/t" + str(i) + "-{l}.webp", 640, 360)}{t3(SHOW_UI["tale"])} {i}</a>' for i in range(1, 14))
-    au = lambda t: f'<h2 class="rv"><span class="au">{t3(t)}</span></h2>'
-    side = lambda b, k: f'<section class="scn s{" gm" if k == "game" else ""}">{vid(k)}<div class="wrap">{au(CINE[k])}<p class="big">{t3(CINE[k + "_p"])}</p><p class="soon">{t3(UI["soon"])}</p><a class="lnk" href="/{b}/">{t3(UI["more"])}</a></div></section>'
-    return head('קודשא · זו התורה שלנו. בידיים שלכם.', 'סטודיו קודשא: סיפורים, לימוד ומשחק מן המקורות של תורת ישראל. Kudsha Studios: stories, learning and play from the sources of the Torah.', '/', ' class="cine"') + header() + f'''<main id="main">
-<section class="scn op">{vid('hero', True)}<div class="wrap"><img class="emb" src="/assets/emblem.webp" alt=""><h1>{h1}</h1><p class="big">{t3(CINE['sub'])}</p><a class="btn" href="{TORAH}">{t3(OPEN)}</a></div></section>
-<section class="scn ap">{vid('family')}<div class="wrap"><div>{au(CINE['app'])}<p class="big">{t3(HERO['sub'])}</p><ul class="gates">{gates}</ul><a class="btn" href="{TORAH}">{t3(OPEN)}</a></div><div class="trio">{ph}</div></div></section>
-<section class="scn sin">{vid('sinai')}<div class="wrap"><div class="weave"><div class="vs">{vs}</div><div class="wb"><div class="sw" role="group"><button type="button" data-w="1" aria-pressed="true">{t3(WEAVE['on'])}</button><button type="button" data-w="0" aria-pressed="false">{t3(WEAVE['off'])}</button></div><span class="src">{t3(WEAVE['src'])}</span></div></div></div></section>
-<section class="scn tl">{vid('tales')}<div><div class="wrap">{au(CINE['tales'])}<p class="big" style="margin-bottom:0">{t3(CINE['tales_p'])}</p></div><div class="rail" tabindex="0" role="region" aria-label="Sippurei Maasiyot">{tl}</div></div></section>
-{side('heroes', 'game')}{side('games', 'pc')}{closing().replace('<h2>', '<h2 class="rv au">')}</main>''' + footer()
+    return f'<section class="scn ap">{vid("family")}<div class="wrap"><div>{ttl("app", CINE["app"])}<p class="big">{t3(HERO["sub"])}</p><ul class="gates">{gates}</ul><a class="btn" href="{TORAH}">{t3(OPEN)}</a></div><div class="trio">{ph}</div></div></section>'
+def rail():
+    return '<div class="rail" tabindex="0" role="region" aria-label="Sippurei Maasiyot">' + ''.join(f'<a href="{TORAH}/?a=kd-tales">{limg("/assets/films/t" + str(i) + "-{l}.webp", 640, 360)}{t3(SHOW_UI["tale"])} {i}</a>' for i in range(1, 14)) + '</div>'
+def cinema():
+    return head('Kudsha Studios · זו התורה שלנו. בידיים שלכם.', 'סטודיו קודשא: אפליקציה, סרטים, משחקים, קלפים ולבני בנייה מן המקורות של תורת ישראל. Kudsha Studios: an app, films, games, cards and bricks from the sources of the Torah.', '/', ' class="cine"') + header() + f'''<main id="main">
+<section class="scn op">{vid('hero', True)}<div class="wrap"><img class="emb" src="/assets/studios.webp" width="560" height="900" alt="Kudsha Studios">{ttl('h1', CINE['h'], 'h1', '')}<p class="big">{t3(CINE['sub'])}</p><a class="btn" href="{TORAH}">{t3(OPEN)}</a></div></section>
+{trio()}{verse()}
+<section class="scn tl">{vid('tales')}<div><div class="wrap">{ttl('tales', CINE['tales'])}<p class="big" style="margin-bottom:0">{t3(CINE['tales_p'])}</p></div>{rail()}</div></section>
+{gapp()}{side('games', 'pc')}{side('cards', 'cards')}{side('box', 'box')}{side('bricks', 'bricks')}{end()}</main>''' + footer()
 
-HEROIMG = {'torah': 'sefer', 'films': None, 'heroes': 'game', 'games': 'pc', 'bricks': None}
+SCENE = {'torah': 'family', 'films': 'tales', 'heroes': 'gapp', 'games': 'pc', 'cards': 'cards', 'box': 'box', 'bricks': 'bricks'}
+def points(rows, note=''):
+    return '<section class="pts"><div class="wrap"><dl>' + ''.join(f'<div><dt>{t3(h)}</dt><dd>{t3(x)}</dd></div>' for h, x in rows) + f'</dl>{note}</div></section>'
+def gallery(b): return '<section class="gal"><div class="wrap">' + ''.join(f'<img src="/assets/product/{g}.webp" width="1400" height="887" alt="" loading="lazy" decoding="async">' for g in GALLERY[b]) + '</div></section>'
 def page(b):
-    ttl, short, long, _, c = BRANDS[b]; im = HEROIMG[b]
+    name, short, long, _, c = BRANDS[b]
     act = f'<a class="btn" href="{c[0]}">{t3(c[1:])}</a>' if c else f'<span class="soon">{t3(UI["soon"])}</span>'
-    if b == 'torah': body = weave() + today() + who() + film()
-    elif b == 'films': body = tales()
-    elif b == 'games':
-        body = f'<section class="pts"><div class="wrap"><dl>' + ''.join(f'<div><dt>{t3(n)}</dt><dd>{t3(r)}</dd></div>' for a, n, r in CAMPAIGNS) + f'</dl><p class="nt">{t3(SHOW_UI["midrash"])}</p></div></section>'
-    else: body = '<section class="pts"><div class="wrap"><dl>' + ''.join(f'<div><dt>{t3(h)}</dt><dd>{t3(x)}</dd></div>' for h, x in PILLARS[b]) + '</dl></div></section>'
-    lead = '' if b == 'films' else f'<p class="lead">{t3(long)}</p>'
-    return head(f'{ttl[0]} · {ttl[1]} · Kudsha Studios', long[1], f'/{b}/') + header(b) + f'''<main id="main"><section class="bp{"" if im else " solo"}"><div class="wrap"><div><h1>{t3(ttl)}</h1><p class="sub">{t3(short)}</p>{lead}<div class="acts">{act}</div></div>{f'<div class="im">{pic(im, 1400, 788)}</div>' if im else ''}</div></section>{body}{closing()}</main>''' + footer()
+    if b == 'torah': body = trio() + verse() + today() + who() + film()
+    elif b == 'films': body = ''
+    elif b == 'games': body = points([(n, r) for a, n, r in CAMPAIGNS], f'<p class="nt">{t3(SHOW_UI["midrash"])}</p>')
+    elif b == 'heroes': body = gapp().replace('<h2', '<h2') + points(PILLARS[b])
+    else: body = points(PILLARS[b]) + (gallery(b) if b in GALLERY else '')
+    if b == 'films':
+        first = f'<section class="scn tl">{vid("tales", True)}<div><div class="wrap">{ttl("tales", CINE["tales"], "h1", "")}<p class="big" style="margin-bottom:0">{t3(long)}</p></div>{rail()}</div></section>'
+    else:
+        first = f'<section class="scn s pg{" pr" if b in GALLERY else ""}">{vid(SCENE[b], True)}<div class="wrap">{ttl("p-" + b, name, "h1", "")}<p class="sub">{t3(short)}</p><p class="big">{t3(long)}</p><div class="acts">{act}</div></div></section>'
+    return head(f'{name[0]} · {name[1]} · Kudsha Studios', long[1], f'/{b}/', ' class="cine"') + header(b) + f'<main id="main">{first}{body}{end()}</main>' + footer()
 
 def put(path, s):
     if PREVIEW:
