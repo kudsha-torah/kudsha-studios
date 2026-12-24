@@ -12,6 +12,7 @@ T={ # id: (align, he, en, es)  | = line break, ~ prefix = ivory line
 'bricks':('s','לבנות|את הפסוק.','Build|the verse.','Construir|el versículo.'),
 'pc':('s','להיכנס|לתוך הסיפור.','Step inside|the story.','Entrar|en la historia.'),
 'close':('c','מה שאין לו מקור,|לא נכנס.','What has no source|does not go in.','Lo que no tiene fuente,|no entra.'),
+'h-today':('s','מה פותחים|היום','What to|open today','Qué abrir|hoy'),'h-who':('s','למי זה','Who it is for','Para quién es'),'h-film':('s','חצי דקה|על האפליקציה','Half a minute|about the app','Medio minuto|sobre la app'),
 'p-torah':('s','אפליקציית|קודשא','The Kudsha|app','La app|Kudsha'),'p-heroes':('s','אפליקציית|המשחק','The game|app','La app|de juego'),
 'p-games':('s','משחקי|מחשב','PC|games','Juegos|de PC'),'p-cards':('s','קלפי|קודשא','Kudsha|cards','Cartas|Kudsha'),'p-box':('s','משחקי|קופסה','Board|games','Juegos|de mesa'),'p-bricks':('s','Kudsha|Bricks','Kudsha|Bricks','Kudsha|Bricks')}
 SZ=190
@@ -21,6 +22,7 @@ def mask(t,rtl):
 letter.amask=lambda t,size,w,ss,pad: mask(t,letter.RTL)
 out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','assets','titles'); os.makedirs(out,exist_ok=True)
 for k,(al,*tr) in T.items():
+    if len(sys.argv)>1 and k not in sys.argv[1:]: continue
     for lang,s in zip(('he','en','es'),tr):
         letter.RTL=any('א'<=c<='ת' for c in s); L=[]
         for ln in s.split('|'): iv=ln[0]=='~'; L.append(letter.engraved(ln.lstrip('~'),SZ,letter.IVORY if iv else letter.GOLD,shadow=.9))
