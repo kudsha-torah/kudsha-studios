@@ -44,8 +44,7 @@ def head(title, desc, path):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Kudsha Studios"><meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{SITE}/assets/poster.jpg"><meta property="og:url" content="{SITE}{path}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/frank-ruhl-libre-hebrew-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}</style></head><body>'''
 
 def header(active=''):
@@ -77,7 +76,7 @@ def limg(path, cls=''):
 
 def bhead(b, dark):
     ttl, short, *_ = BRANDS[b]
-    return f'<div class="shh"><p class="eyb">Kudsha Studios</p><h2 class="h2b">{t3(ttl)}</h2><p class="sub">{t3(short)}</p></div>'
+    return f'<div class="shh"><h2 class="h2b">{t3(ttl)}</h2><p class="sub">{t3(short)}</p></div>'
 
 def show(b, page=False):
     """A brand band with real samples, used on the home page and the brand page."""
@@ -102,23 +101,35 @@ def show(b, page=False):
     lead = '' if page else f'<p class="slead">{t3(long)}</p>'
     return f'<section class="band {"dk" if dark else "lt"}" id="s-{b}"><div class="wrap">{"" if page else bhead(b, dark)}{lead}{body}{acts}</div></section>'
 
+def demo():
+    body = ''
+    for l in L:
+        seg = ''.join(f'<b>{E(x)}</b> ' if i % 2 == 0 else f'<span class="gl">{E(x)} </span>' for i, x in enumerate(DEMO[l]))
+        body += f'<p lang="{l}" class="t dm">{seg}</p>'
+    return f'''<section class="demo"><div class="wrap dgrid"><div class="dtx"><h2 class="h2b">{t3(UI['demo_h'])}</h2><p class="slead">{t3(UI['demo_p'])}</p>
+<div class="seg" role="group"><button type="button" data-d="1" aria-pressed="true">{t3(UI['demo_on'])}</button><button type="button" data-d="0" aria-pressed="false">{t3(UI['demo_off'])}</button></div></div>
+<figure class="leaf" id="leaf">{body}<figcaption>{t3(UI['demo_src'])}</figcaption></figure></div></section>'''
+
+def making():
+    c = ''
+    for b in ('heroes', 'bricks', 'games'):
+        ttl, short, *_ = BRANDS[b]
+        c += f'<a class="mk" href="/{b}/">{media(b)}<b>{t3(ttl)}</b><span>{t3(short)}</span></a>'
+    return f'<section class="band lt" id="making"><div class="wrap"><div class="shh"><h2 class="h2b">{t3(UI["making"])}</h2><p class="sub">{t3(UI["making_p"])}</p></div><div class="mks">{c}</div></div></section>'
+
 def index():
-    cards = ''
-    for i, *_ in NAV:
-        ttl, short, long, *_ = BRANDS[i]
-        cards += f'''<a class="card" href="/{i}/">{media(i)}<span class="cb"><b class="ct">{t3(ttl)}</b><small>{t3(short)}</small>
-<span class="cl">{t3(long)}</span><em>{t3(UI['more'])}</em></span></a>'''
     return head('Kudsha Studios · קודשא', 'Kudsha Studios: stories, learning and play from the sources of the Torah. Kudsha Torah app, films, Kudsha Heroes, Kudsha Bricks and PC games, in Hebrew, English and Spanish.', '/') + header() + f'''
 <main>
 <section class="hero"><div class="vbox">
 <video id="tv" autoplay muted loop playsinline preload="auto" poster="/assets/poster.jpg"><source src="/video/trailer-he.mp4" type="video/mp4"></video>
 <div class="vshade"></div>
 <div class="vcap wrap"><div class="cap"><h1><img src="/assets/logo.webp" alt="Kudsha Studios · קודשא" class="hlogo"></h1>
-<p class="tag">{t3(UI['tag'])}</p>
-<button type="button" id="snd" class="btn ghost">{t3(UI['sound'])}</button></div></div></div></section>
-<section class="wrap sec"><h2 class="h2"><span class="orn-line"><i></i></span>{t3(UI['ours'])}</h2>
-<div class="grid">{cards}</div></section>
-{''.join(show(i) for i, *_ in NAV)}
+<p class="tag">{t3(UI['lead'])}</p>
+<div class="hac"><a class="btn" href="{TORAH}">{t3(BRANDS['torah'][4][1:])}</a><button type="button" id="snd" class="btn ghost">{t3(UI['sound'])}</button></div></div></div></div></section>
+{demo()}
+{show('torah')}
+{show('films')}
+{making()}
 <section class="wrap sec pr"><div class="prin"><h2 class="h2s">{t3(UI['principle_h'])}</h2><p>{t3(UI['principle'])}</p><p class="lgs">{t3(UI['langs'])}</p></div></section>
 </main>''' + footer()
 
