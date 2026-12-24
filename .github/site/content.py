@@ -4,7 +4,7 @@ TORAH = 'https://kudshatorah.com'
 WA = 'https://wa.me/16468213280'
 
 NAV = [  # id, he, en, es
-    ('torah', 'קודשא תורה', 'Kudsha Torah', 'Kudsha Torá'),
+    ('torah', 'האפליקציה', 'The app', 'La app'),
     ('films', 'סרטים', 'Films', 'Películas'),
     ('heroes', 'Kudsha Heroes', 'Kudsha Heroes', 'Kudsha Heroes'),
     ('bricks', 'Kudsha Bricks', 'Kudsha Bricks', 'Kudsha Bricks'),
@@ -27,17 +27,25 @@ UI = {
   'contact': ('צרו קשר בוואטסאפ', 'Contact us on WhatsApp', 'Contáctenos por WhatsApp'),
   'home': ('דף הבית', 'Home', 'Inicio'),
   'rights': ('כל הזכויות שמורות', 'All rights reserved', 'Todos los derechos reservados'),
+  'lead': ('תורה שכל אחד מבין. בטלפון, במחשב ובסרטים.', 'Torah that everyone understands. On the phone, the computer and in film.', 'Torá que todos entienden. En el teléfono, la computadora y en películas.'),
+  'making': ('בהכנה עכשיו', 'In the making', 'En preparación'),
+  'making_p': ('שלושה מוצרים נוספים שנבנים מן המקורות, צעד אחר צעד.', 'Three more products, built from the sources step by step.', 'Tres productos más, construidos desde las fuentes, paso a paso.'),
+  'demo_h': ('הביאור נכנס לתוך המשפט', 'The explanation lives inside the sentence', 'La explicación entra en la frase'),
+  'demo_p': ('לא צריך לרדת להערות ולא לחפש פירוש. המילים של המשנה מודגשות, וההסבר בא מיד אחריהן.', 'No footnotes and no searching. The words of the Mishnah are bold, and the explanation follows right after them.', 'Sin notas al pie y sin buscar. Las palabras de la Mishná van en negrita, y la explicación viene enseguida.'),
+  'demo_src': ('משנה, אבות א, יד · ביאור פשוט לפי דברי המפרשים', 'Mishnah Avot 1:14 · Translation: Dr. Joshua Kulp, Mishnah Yomit (CC BY) · Plain explanation following the commentators', 'Mishná, Avot 1:14 · Explicación sencilla según los comentaristas'),
+  'demo_on': ('עם הביאור', 'With the explanation', 'Con la explicación'),
+  'demo_off': ('רק המשנה', 'Mishnah only', 'Solo la Mishná'),
   'back': ('לכל המותגים', 'All brands', 'Todas las marcas'),
 }
 
 # id: (title he/en/es, short he/en/es, long he/en/es, image, cta (url, he,en,es) or None)
 BRANDS = {
- 'torah': (('קודשא תורה', 'Kudsha Torah', 'Kudsha Torá'),
+ 'torah': (('אפליקציית קודשא', 'The Kudsha App', 'La app Kudsha'),
    ('אפליקציה ללימוד תורה, בכל יום', 'A Torah learning app, every day', 'Una app para estudiar Torá, cada día'),
    ('סידור מבואר, פרשת השבוע עם המפרשים, חוק לישראל, הלכה יומית, משנה וגמרא בביאור משולב, חסידות, מוסר, סיפורי צדיקים וכלים לבית היהודי. הכול בעיצוב אחד, ופועל גם בטלפון וגם במחשב.',
     'An explained siddur, the weekly portion with its commentators, Chok LeYisrael, daily halacha, Mishnah and Gemara with a woven explanation, Chassidut, mussar, stories of tzaddikim and tools for the Jewish home. All in one design, on phone and computer.',
     'Un sidur explicado, la parashá semanal con sus comentaristas, Jok LeIsrael, halajá diaria, Mishná y Guemará con explicación entrelazada, jasidut, musar, historias de tzadikim y herramientas para el hogar judío. Todo en un mismo diseño, en el teléfono y en la computadora.'),
-   'torah.jpg', (TORAH, 'כניסה לאפליקציה', 'Open the app', 'Abrir la app')),
+   'sefer.jpg', (TORAH, 'כניסה לאפליקציה', 'Open the app', 'Abrir la app')),
  'films': (('סרטים', 'Films', 'Películas'),
    ('סיפורי מעשיות של רבי נחמן מברסלב', 'The tales of Rebbe Nachman of Breslov', 'Los cuentos del Rebe Najman de Breslov'),
    ('שלוש עשרה המעשיות של רבי נחמן מברסלב, כסרטים מצוירים עם קריינות, בעברית, באנגלית ובספרדית. הסרטים נמצאים בתוך אפליקציית קודשא, לצד הטקסט המלא של כל מעשייה.',
@@ -49,19 +57,19 @@ BRANDS = {
    ('משחק לטלפון ולטאבלט שבו הדמויות הן אנשי התנ״ך, מוצגים בענווה וביראת שמיים, כמו שהם מתוארים בפסוקים ובדברי חז״ל. כל משימה נשענת על מקור, וכל מקור מוצג לשחקן.',
     'A phone and tablet game whose figures are the people of the Tanakh, shown with humility and fear of Heaven, as the verses and the Sages describe them. Every mission rests on a source, and every source is shown to the player.',
     'Un juego para teléfono y tableta cuyas figuras son las personas del Tanaj, mostradas con humildad y temor del Cielo, tal como las describen los versículos y los Sabios. Cada misión se apoya en una fuente, y cada fuente se muestra al jugador.'),
-   'heroes', None),
+   'hills.jpg', None),
  'bricks': (('Kudsha Bricks', 'Kudsha Bricks', 'Kudsha Bricks'),
    ('ערכות בנייה לפי הפסוקים', 'Building sets by the verses', 'Sets de construcción según los versículos'),
    ('ערכות לבני בנייה שנבנות מתוך המידות והפרטים שבפסוקים ובדברי חז״ל, עם חוברת הוראות ומדריך מקורות בכל ערכה, כדי שהבנייה תהיה גם לימוד.',
     'Brick building sets built from the measurements and details in the verses and the words of the Sages, with an instruction booklet and a sources guide in every set, so that building is also learning.',
     'Sets de bloques de construcción hechos a partir de las medidas y los detalles de los versículos y las palabras de los Sabios, con un manual de instrucciones y una guía de fuentes en cada set, para que construir sea también aprender.'),
-   'bricks', None),
+   'stairs.jpg', None),
  'games': (('משחקי מחשב', 'PC Games', 'Juegos de PC'),
    ('חמש מערכות מן התנ״ך', 'Five campaigns from the Tanakh', 'Cinco campañas del Tanaj'),
    ('חמישה משחקי מחשב על אבות האומה ומנהיגיה: אברהם, יעקב, יוסף, משה ודוד. כל שלב נבנה מן הפסוקים ומן המדרשים, והמדרש מסומן כמדרש עם מקורו.',
     'Five PC games about the fathers and leaders of the nation: Avraham, Yaakov, Yosef, Moshe and David. Every level is built from the verses and the Midrash, and Midrash is marked as Midrash with its source.',
     'Cinco juegos de PC sobre los patriarcas y líderes del pueblo: Avraham, Yaakov, Yosef, Moshé y David. Cada nivel se construye a partir de los versículos y el Midrash, y el Midrash se marca como Midrash con su fuente.'),
-   'games', None),
+   'sinai.jpg', None),
 }
 
 # Home page showcase ("open tabs"): samples of each brand.
@@ -74,10 +82,10 @@ SHOW_UI = {
   'midrash': ('המדרש מסומן כמדרש, עם מקורו.', 'Midrash is marked as Midrash, with its source.', 'El Midrash se marca como Midrash, con su fuente.'),
 }
 SCREENS = [  # file, caption
-  ('home', ('דף הבית', 'Home', 'Inicio')),
-  ('siddur', ('הסידור', 'The siddur', 'El sidur')),
-  ('parasha', ('פרשת השבוע', 'Weekly portion', 'Parashá semanal')),
-  ('bavli', ('תלמוד בבלי', 'Talmud Bavli', 'Talmud Bavli')),
+  ('v2-home', ('דף הבית', 'Home', 'Inicio')),
+  ('v2-mishnah', ('המשנה, עם ביאור', 'Mishnah, explained', 'La Mishná, explicada')),
+  ('v2-middot', ('עבודת המידות', 'Working on character', 'Trabajo del carácter')),
+  ('v2-menu', ('כל המדורים בתפריט אחד', 'Every section, one menu', 'Todo en un solo menú')),
 ]
 TORAH_CHIPS = [
   ('סידור מבואר', 'Explained siddur', 'Sidur explicado'),
@@ -122,3 +130,10 @@ SERIES_SOON = [
 ]
 SHOW_UI['series'] = ('סדרות חדשות', 'New series', 'Nuevas series')
 SHOW_UI['series_soon'] = ('סדרה חדשה · בקרוב', 'New series · Coming soon', 'Nueva serie · Próximamente')
+
+# Copied word for word from the app (s/mishnah, Avot 1:14): source, explanation, source, explanation...
+DEMO = {
+ 'he': ['הוּא הָיָה אוֹמֵר, אִם אֵין אֲנִי לִי, מִי לִי.', 'אם אני לא אזכה את עצמי, מי יזכה אותי.', 'וּכְשֶׁאֲנִי לְעַצְמִי, מָה אֲנִי.', 'ואף כשאני עושה, מה ערך מעשיי לעומת מה שאני חייב.', 'וְאִם לֹא עַכְשָׁיו, אֵימָתָי:', 'אם לא אזכה בעולם הזה, אימתי אזכה.'],
+ 'en': ['He [also] used to say: If I am not for myself, who is for me?', 'If I do not earn merit for myself, who will earn it for me?', 'But if I am for my own self [only], what am I?', 'And even when I act, what are my deeds worth beside what I owe?', 'And if not now, when?', 'If not in this world, when will I earn merit?'],
+ 'es': ['Él decía: si yo no soy para mí, ¿quién será para mí?', 'Si yo no gano méritos para mí, ¿quién los ganará por mí?', 'Y si soy solo para mí, ¿qué soy?', 'Y aun cuando actúo, ¿cuánto valen mis actos frente a lo que debo?', 'Y si no ahora, ¿cuándo?', 'Si no en este mundo, ¿cuándo ganaré méritos?'],
+}

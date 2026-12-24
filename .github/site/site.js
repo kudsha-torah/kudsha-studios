@@ -8,5 +8,6 @@ function set(l){H.lang=l;H.dir=l==='he'?'rtl':'ltr';try{localStorage.setItem(K,l
 D.querySelectorAll('.lg button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
 if(snd&&v)snd.addEventListener('click',function(){v.muted=false;v.loop=false;v.currentTime=0;v.controls=true;v.play().catch(function(){});snd.hidden=true});
 if(v)v.addEventListener('ended',function(){v.muted=true;v.loop=true;v.controls=false;if(snd)snd.hidden=false;v.play().catch(function(){})});
+var lf=D.getElementById('leaf');D.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){D.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});lf.classList.toggle('bare',b.dataset.d==='0')})});
 set(pick());var on=D.querySelector(".nv.on");if(on&&on.scrollIntoView&&innerWidth<900)on.scrollIntoView({inline:"center",block:"nearest"});
 })();
