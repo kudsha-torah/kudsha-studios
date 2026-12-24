@@ -1,168 +1,144 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kudsha Torah · Kudsha Studios</title><meta name="description" content="An explained siddur, the weekly portion with its commentators, Chok LeYisrael, daily halacha, Mishnah and Gemara with a woven explanation, Chassidut, mussar, stories of tzaddikim and tools for the Jewish home. All in one design, on phone and computer.">
-<meta name="theme-color" content="#0C1626"><link rel="icon" type="image/png" href="/assets/icon.png"><link rel="apple-touch-icon" href="/assets/icon.png">
+<title>אפליקציית קודשא · The Kudsha app · Kudsha Studios</title><meta name="description" content="An explained siddur, the weekly portion with its commentators, Chok LeYisrael, daily halacha, Mishnah and Gemara with a woven explanation, Chassidut, mussar, stories of tzaddikim and tools for the Jewish home. All in one design, on phone and computer.">
+<meta name="theme-color" content="#0B1438"><link rel="icon" type="image/png" href="/assets/icon.png"><link rel="apple-touch-icon" href="/assets/icon.png">
 <link rel="canonical" href="https://kudshastudios.com/torah/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Kudsha Studios"><meta property="og:title" content="Kudsha Torah · Kudsha Studios">
-<meta property="og:description" content="An explained siddur, the weekly portion with its commentators, Chok LeYisrael, daily halacha, Mishnah and Gemara with a woven explanation, Chassidut, mussar, stories of tzaddikim and tools for the Jewish home. All in one design, on phone and computer."><meta property="og:image" content="https://kudshastudios.com/assets/poster.jpg"><meta property="og:url" content="https://kudshastudios.com/torah/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Kudsha Studios"><meta property="og:title" content="אפליקציית קודשא · The Kudsha app · Kudsha Studios">
+<meta property="og:description" content="An explained siddur, the weekly portion with its commentators, Chok LeYisrael, daily halacha, Mishnah and Gemara with a woven explanation, Chassidut, mussar, stories of tzaddikim and tools for the Jewish home. All in one design, on phone and computer."><meta property="og:image" content="https://kudshastudios.com/assets/og.jpg"><meta property="og:url" content="https://kudshastudios.com/torah/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
-<style>:root{--navy:#0C1626;--navy2:#13233B;--gold:#E3BC6A;--gold2:#F6D98F;--cream:#F6EFE0;--ink:#1d2433;--fd:"Frank Ruhl Libre","Times New Roman",serif;--fu:"Heebo","Segoe UI",Arial,sans-serif;--fl:"Cinzel","Frank Ruhl Libre",serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 var(--fu);-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}a{color:inherit}
-.t{display:none}html[lang=he] .t[lang=he],html[lang=en] .t[lang=en],html[lang=es] .t[lang=es]{display:inline}
-html[lang=he] p>.t[lang=he],html[lang=en] p>.t[lang=en],html[lang=es] p>.t[lang=es]{display:inline}
-html:not([lang=he]) .h1,html:not([lang=he]) .h2,html:not([lang=he]) .h2s,html:not([lang=he]) .ct{font-family:var(--fl);letter-spacing:.02em}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-/* header */
-.top{position:sticky;top:0;z-index:20;background:linear-gradient(#0C1626,#101d33);border-bottom:1px solid rgba(227,188,106,.45);box-shadow:0 2px 18px rgba(0,0,0,.35)}
-.hd{display:flex;align-items:center;gap:18px;min-height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold2);flex:none}
-.brand img{width:44px;height:44px;object-fit:contain}
-.brand span{display:flex;flex-direction:column;line-height:1;font-family:var(--fl)}.brand b{font-size:1.05rem;letter-spacing:.12em}.brand i{font-style:normal;font-size:.62rem;letter-spacing:.42em;color:var(--gold);margin-top:3px}
-.nav{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
-.nv{color:#E8DFC9;text-decoration:none;font:500 .95rem var(--fu);padding:8px 13px;border-radius:22px;border:1px solid transparent;white-space:nowrap;transition:.2s}
-.nv:hover{color:var(--gold2);border-color:rgba(227,188,106,.5)}.nv.on{color:var(--navy);background:linear-gradient(#F6D98F,#E3BC6A);font-weight:700}
-.lg{display:flex;gap:4px;flex:none}.lg button{background:none;border:1px solid rgba(227,188,106,.55);color:var(--gold);font:700 .72rem var(--fu);border-radius:16px;min-width:36px;height:30px;cursor:pointer}
-.lg button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
-/* hero */
-.hero{background:#05090f}.vbox{position:relative;max-width:1920px;margin:0 auto;aspect-ratio:16/9;max-height:calc(100vh - 68px);width:100%;overflow:hidden}
-.vbox video{width:100%;height:100%;object-fit:cover;display:block}
-.vshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,9,15,.78),rgba(5,9,15,.15) 55%,transparent),linear-gradient(transparent 60%,rgba(5,9,15,.65))}
-html[dir=ltr] .vshade{background:linear-gradient(270deg,rgba(5,9,15,.78),rgba(5,9,15,.15) 55%,transparent),linear-gradient(transparent 60%,rgba(5,9,15,.65))}
-.vcap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:center;pointer-events:none}
-html[dir=ltr] .vcap{align-items:flex-start}
-.cap{pointer-events:auto;width:min(360px,34%);display:flex;flex-direction:column;align-items:center}
-.vcap h1{margin:0}.hlogo{width:100%;height:auto;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
-.tag{color:#F1EADB;font:500 1.15rem/1.5 var(--fd);margin:14px 0 18px;text-shadow:0 2px 10px #000}
-.vbox video[controls]~.vshade,.vbox video[controls]~.vcap{display:none}
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:26px;text-decoration:none;cursor:pointer;font:700 1rem var(--fu);color:var(--navy);background:linear-gradient(#F6D98F,#E3BC6A 60%,#C99A45);border:1px solid #B8893A;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 18px rgba(0,0,0,.25)}
-.btn:hover{filter:brightness(1.06)}.btn.big{min-height:54px;font-size:1.08rem;padding:0 30px}
-.btn.ghost{background:rgba(12,22,38,.55);color:var(--gold2);border-color:var(--gold);box-shadow:none;backdrop-filter:blur(4px)}
-.soon{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:26px;border:1.5px dashed var(--gold);color:#8a6a2c;font-weight:700;background:rgba(227,188,106,.08)}
-/* sections */
-.sec{padding:64px 20px}
-.h2{text-align:center;font:900 2.1rem/1.2 var(--fd);color:var(--navy);margin:0 0 34px}
-.orn-line{display:block;height:16px;margin:0 auto 12px;max-width:340px;position:relative;background:linear-gradient(90deg,transparent,var(--gold),transparent) center/100% 1px no-repeat}
-.orn-line i{position:absolute;left:50%;top:50%;width:9px;height:9px;background:var(--gold);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 4px var(--cream)}
-.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}.grid .card{flex:0 1 360px}
-.card{position:relative;display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(#13233B,#0F1C31);color:#E8DFC9;border:1.5px solid var(--gold);border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 4px #0C1626,inset 0 0 0 5px rgba(227,188,106,.35),0 10px 28px rgba(12,22,38,.18);transition:transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 4px #0C1626,inset 0 0 0 5px rgba(227,188,106,.55),0 18px 36px rgba(12,22,38,.3)}
-.m{display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid rgba(227,188,106,.5);margin:5px 5px 0;border-radius:15px 15px 0 0}
-.m img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.card:hover .m img{transform:scale(1.04)}
-.m.orn{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#1d3356,#0C1626 70%)}
-.m.orn .emb{width:auto;height:72%;object-fit:contain}.ico{width:46%;height:auto}
-.cb{display:flex;flex-direction:column;gap:4px;padding:18px 20px 22px;flex:1}
-.ct{font:900 1.45rem/1.2 var(--fd);color:var(--gold2)}.cb small{font-size:.95rem;color:var(--gold);font-weight:500}
-.cl{font-size:.92rem;line-height:1.6;color:#C9D3E3;margin-top:6px;flex:1}
-.cb em{font-style:normal;font-weight:700;color:var(--gold2);margin-top:10px;font-size:.92rem}
-html[dir=rtl] .cb em::after{content:" ←"}html[dir=ltr] .cb em::after{content:" →"}
-.pr{padding-top:10px}.prin{max-width:760px;margin:0 auto;text-align:center;border:1.5px solid var(--gold);border-radius:22px;padding:30px 28px;background:linear-gradient(#FBF7EE,#F2E8D3);box-shadow:inset 0 0 0 5px var(--cream),inset 0 0 0 6px rgba(227,188,106,.45)}
-.h2s{font:900 1.55rem var(--fd);color:var(--navy);margin:0 0 10px}.prin p{margin:0;font:500 1.06rem/1.75 var(--fd);color:#2b3346}.prin .lgs{margin-top:12px;color:#8a6a2c;font:700 .95rem var(--fu)}
-/* brand page */
-.bp{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;padding-top:56px;padding-bottom:40px}
-.bigm{aspect-ratio:4/3;border:1.5px solid var(--gold);border-radius:22px;margin:0;box-shadow:inset 0 0 0 5px #0C1626,0 18px 40px rgba(12,22,38,.25)}
-.bigm .ico{width:42%}
-.eyb{margin:0;color:#8a6a2c;font:700 .8rem var(--fl);letter-spacing:.3em}
-.h1{font:900 2.7rem/1.15 var(--fd);color:var(--navy);margin:6px 0 4px}.sub{margin:0 0 16px;font:700 1.15rem var(--fd);color:#8a6a2c}
-.bt .orn-line{margin:0 0 16px;max-width:220px}html[dir=rtl] .bt .orn-line{margin-right:0}html[dir=ltr] .bt .orn-line{margin-left:0}
-.lead{font:500 1.12rem/1.85 var(--fd);color:#2b3346;margin:0 0 24px}
-.acts{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.lnk{color:var(--navy);font-weight:700;text-decoration:none;border-bottom:1px solid var(--gold)}
-/* footer */
-.ft{background:linear-gradient(#0F1C31,#0A1322);color:#C9D3E3;text-align:center;padding:44px 0 34px;margin-top:40px;border-top:1px solid rgba(227,188,106,.45)}
-.ft .orn-line i{box-shadow:0 0 0 4px #0F1C31}.femb{width:64px;margin:10px auto}
-.fp{max-width:640px;margin:6px auto 12px;font:500 .95rem/1.7 var(--fd)}.fl a{color:var(--gold2);text-decoration:none}.fc{font-size:.8rem;opacity:.7;margin:10px 0 0}
-/* phone */
-@media (max-width:900px){
- .hd{flex-wrap:wrap;gap:8px 12px;padding-top:8px;padding-bottom:8px}.nav{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:2px}.nav::-webkit-scrollbar{display:none}
- .lg{margin-inline-start:auto}.nv{font-size:.88rem;padding:6px 11px}
- .vbox{max-height:none}.vshade{background:linear-gradient(transparent 35%,rgba(5,9,15,.85))!important}
- .vcap{position:relative;inset:auto;background:#05090f;align-items:center!important;padding:18px 20px 26px}
- .cap{width:100%}.hlogo{width:150px;margin:0 auto}
- .vbox{aspect-ratio:auto;overflow:visible}.vbox video{aspect-ratio:16/9;height:auto}.vshade{bottom:auto;aspect-ratio:16/9}
- .sec{padding:44px 16px}.h2{font-size:1.7rem}.bp{grid-template-columns:1fr;gap:24px;padding-top:26px}.h1{font-size:2.1rem}
+<link rel="preload" href="/assets/fonts/frl-hebrew-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* Kudsha Studios site. Tokens first; brand guide v2: navy, gold, cream; Frank Ruhl Libre and Heebo. */
+@font-face{font-family:"Frank Ruhl Libre";font-weight:500;font-display:swap;src:url(/assets/fonts/frl-hebrew-500.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:500;font-display:swap;src:url(/assets/fonts/frl-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-200B,U+2011-206F,U+20AC,U+2122}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:700;font-display:swap;src:url(/assets/fonts/frl-hebrew-700.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:700;font-display:swap;src:url(/assets/fonts/frl-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-200B,U+2011-206F,U+20AC,U+2122}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:900;font-display:swap;src:url(/assets/fonts/frl-hebrew-900.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:900;font-display:swap;src:url(/assets/fonts/frl-latin-900.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-200B,U+2011-206F,U+20AC,U+2122}
+@font-face{font-family:"Heebo";font-weight:400;font-display:swap;src:url(/assets/fonts/heebo-hebrew-400.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-weight:400;font-display:swap;src:url(/assets/fonts/heebo-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-200B,U+2011-206F,U+20AC,U+2122}
+@font-face{font-family:"Heebo";font-weight:500;font-display:swap;src:url(/assets/fonts/heebo-hebrew-500.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-weight:500;font-display:swap;src:url(/assets/fonts/heebo-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-200B,U+2011-206F,U+20AC,U+2122}
+@font-face{font-family:"Heebo";font-weight:700;font-display:swap;src:url(/assets/fonts/heebo-hebrew-700.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-weight:700;font-display:swap;src:url(/assets/fonts/heebo-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-200B,U+2011-206F,U+20AC,U+2122}
+@font-face{font-family:"Cinzel";font-weight:700;font-display:swap;src:url(/assets/fonts/cinzel-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-200B,U+2011-206F,U+20AC,U+2122}
+:root{
+ --night:#0B1438;--royal:#14214F;--gold:#E8B848;--gold-l:#F4D27A;--gold-ink:#7A5712;--cream:#FBF7EC;--page:#FFFDF6;--ink:#1B2347;--ink2:#474D6B;--mist:#C6CCE2;
+ --serif:"Frank Ruhl Libre","Times New Roman",serif;--sans:"Heebo","Segoe UI",Arial,sans-serif;--latin:"Cinzel","Frank Ruhl Libre",serif;
+ --out:cubic-bezier(.16,1,.3,1);--gut:clamp(20px,5vw,72px);--sec:clamp(72px,10vw,136px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--cream);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold);color:var(--night)}
+img,video{max-width:100%;height:auto;display:block}a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}.lt :focus-visible,main>.weave :focus-visible{outline-color:var(--gold-ink)}
+.t{display:none!important}html[lang=he] .t[lang=he],html[lang=en] .t[lang=en],html[lang=es] .t[lang=es]{display:inline!important}
+html[lang=he] .t.k[lang=he],html[lang=en] .t.k[lang=en],html[lang=es] .t.k[lang=es]{display:block!important}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--gut)}
+h1,h2,h3,p,figure,ul,ol{margin:0;padding:0}h1,h2,h3{font-family:var(--serif);text-wrap:balance;overflow-wrap:break-word}
+h2{font-weight:900;font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.08}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:50;background:var(--gold);color:var(--night);padding:10px 18px;border-radius:8px}.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:12px;border:0;background:var(--gold);color:var(--night);font:700 1.09rem/1 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--gold-l)}.btn:active{transform:translateY(1px)}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:7px}
+.lnk:hover{text-decoration-thickness:3px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+
+.top{position:sticky;top:0;z-index:20;background:var(--night);color:var(--cream)}
+.hd{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);min-height:68px;max-width:1500px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}.brand img{width:42px;height:42px;object-fit:contain}
+.brand b{font:700 1.15rem/1 var(--latin);letter-spacing:.08em;color:var(--gold-l);direction:ltr}
+.nav{display:flex;gap:clamp(14px,2vw,28px);flex:1}.nv{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;font-size:1rem;color:var(--cream);white-space:nowrap;border-bottom:2px solid transparent}
+.nv:hover,.nv.on{border-color:var(--gold)}
+.lg{display:flex;flex:none}.lg button{min-width:44px;min-height:44px;background:none;border:0;cursor:pointer;font-weight:500;font-size:.95rem;color:var(--mist)}.lg button[aria-pressed=true]{color:var(--gold-l);font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+.hero{position:relative;background:var(--night);color:var(--cream);isolation:isolate;min-height:min(780px,calc(100svh - 68px));display:grid;align-items:end}
+.hero picture{position:absolute;inset:0;z-index:-1}.hero picture img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to left,rgba(11,20,56,.94) 0,rgba(11,20,56,.78) 32%,rgba(11,20,56,.12) 62%,rgba(11,20,56,0) 100%)}
+html[dir=ltr] .hero picture img{transform:none}html[dir=ltr] .hero::after{background:linear-gradient(to right,rgba(11,20,56,.94) 0,rgba(11,20,56,.78) 34%,rgba(11,20,56,.12) 64%,rgba(11,20,56,0) 100%)}
+.hero .wrap{width:100%;padding-block:clamp(40px,8vh,96px)}
+.hero h1{font-weight:900;font-size:clamp(3rem,8.2vw,6rem);line-height:1;max-width:9.5em}.hero h1 em{display:block;font-style:normal;color:var(--gold-l)}
+html:not([lang=he]) .hero h1{font-size:clamp(2.6rem,6.4vw,5rem);max-width:8.6em}
+.hero p{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.5;max-width:26em;margin:22px 0 30px}
+
+.weave{background:var(--page);padding-block:var(--sec)}
+.weave .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,52px)}
+.weave h2{max-width:15em;font-size:clamp(1.9rem,3.6vw,2.9rem)}
+.vs{font-family:var(--serif);font-size:clamp(1.85rem,4.7vw,3.9rem);line-height:1.62;max-width:21em;min-height:4.9em}
+html:not([lang=he]) .vs{font-size:clamp(1.5rem,3.2vw,2.7rem);line-height:1.5;min-height:4.6em}
+.vs .v{font-weight:900;color:var(--night)}
+.vs .b{font-weight:500;color:var(--gold-ink);animation:enter .9s var(--out)}
+@keyframes enter{from{opacity:0;filter:blur(8px)}}
+.weave.off .vs .b{display:none}
+.wb{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}.src{color:var(--ink2);font-weight:500}
+.sw{display:inline-flex;gap:4px;padding:4px;border:2px solid var(--night);border-radius:14px}.sw button{min-height:46px;padding:0 20px;border:0;border-radius:9px;background:none;cursor:pointer;font-weight:700;color:var(--night)}.sw button[aria-pressed=true]{background:var(--night);color:var(--cream)}.sw button:focus-visible{outline-offset:-5px}
+
+.today{background:var(--night);color:var(--cream);padding-block:var(--sec)}
+.tw{position:relative;margin-top:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,30vw,370px);column-gap:clamp(40px,8vw,120px);align-content:start;min-height:700px}
+.ti{grid-column:1;border-top:1px solid rgba(198,204,226,.28)}.ti:last-of-type{border-bottom:1px solid rgba(198,204,226,.28)}
+.ti>button{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 20px;align-items:baseline;width:100%;text-align:start;background:none;border:0;padding:26px 0;cursor:pointer}
+.ti .mo{color:var(--mist);font-size:1.05rem}.ti .wh{font:700 clamp(1.6rem,2.7vw,2.3rem)/1.15 var(--serif)}
+.ti .tx{grid-column:2;color:var(--mist);max-width:32em;display:none}.ti.on .tx{display:block;margin-top:8px}.ti.on .wh{color:var(--gold-l)}.ti>button:hover .wh{color:var(--gold-l)}
+.ti .sc{position:absolute;inset-inline-end:0;top:0;width:clamp(300px,30vw,370px);opacity:0;visibility:hidden;transition:opacity .45s var(--out)}.ti.on .sc{opacity:1;visibility:visible}
+.phone{border:9px solid #05091c;border-radius:40px;overflow:hidden;aspect-ratio:780/1420;background:var(--cream);box-shadow:0 30px 60px rgba(3,6,20,.5)}.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.also{margin-top:34px;color:var(--mist);max-width:40em}.today .acts{margin-top:26px}
+
+.who{padding-block:var(--sec);background:var(--cream)}
+.wg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:clamp(28px,4vw,52px)}
+.wg figure:nth-child(1){grid-column:1/8;grid-row:1/3}.wg figure:nth-child(2){grid-column:8/13}.wg figure:nth-child(3){grid-column:8/13}
+.wg img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}.wg figure:first-child img{aspect-ratio:16/11.6}
+.wg figcaption{margin-top:14px;font:700 1.3rem/1.35 var(--serif);max-width:24em;text-wrap:balance}.wg figure:first-child figcaption{font-size:1.75rem}
+
+.film{background:var(--night);color:var(--cream);padding-block:var(--sec)}.fv{position:relative;margin-top:32px;border-radius:10px;overflow:hidden;background:#05091c}.fv video{width:100%;aspect-ratio:16/9}
+.fv button{position:absolute;inset-inline-start:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,40px)}
+html:not([lang=he]) .film{display:none}
+
+.tales{background:var(--page);padding-block:var(--sec);overflow:clip}.tales .wrap>p{margin-top:16px;max-width:38em;color:var(--ink2)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:36px var(--gut) 20px;scroll-padding-inline:var(--gut);scrollbar-width:thin;scrollbar-color:var(--gold-ink) transparent}
+.rail a{flex:0 0 clamp(270px,31vw,430px);scroll-snap-align:start;text-decoration:none;font-weight:500}.rail img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:10px}.rail a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px}
+
+.studio{background:var(--cream);padding-block:var(--sec)}
+.sr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(36px,5vw,68px)}
+.sr:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.sr:nth-of-type(even) .im{order:2}
+.sr .im img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}.sr h3{font-weight:900;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.12}.sr p{margin:12px 0 14px;color:var(--ink2);max-width:32em}
+.soon{font-weight:700;color:var(--gold-ink)}
+
+.close{background:var(--night);color:var(--cream);padding-block:var(--sec)}.close h2{font-size:clamp(2.5rem,7vw,5.4rem);line-height:1.04;max-width:11em}.close p{margin:24px 0 32px;max-width:36em;color:var(--mist);font-size:1.15rem}
+.ft{background:#070D28;color:var(--mist);padding-block:34px;font-size:1rem}.ft .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justify-content:space-between}.ft a{color:var(--cream);display:inline-flex;min-height:44px;align-items:center;text-underline-offset:6px;text-decoration-color:var(--gold)}
+.ft nav{display:flex;flex-wrap:wrap;gap:0 22px}
+
+/* brand pages */
+.bp{background:var(--night);color:var(--cream)}.bp .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(48px,7vw,104px)}
+.bp.solo .wrap{grid-template-columns:minmax(0,1fr)}.bp h1{font-weight:900;font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:1.04}.bp .sub{font-size:1.3rem;margin:14px 0 18px;color:var(--gold-l)}.bp .lead{color:var(--mist);max-width:36em;margin-bottom:28px}.bp .im img{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:10px}.bp .soon{color:var(--gold-l)}
+.pts{background:var(--cream);padding-block:var(--sec)}.pts dl{margin:0;display:grid;gap:0}.pts dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 40px;padding:26px 0;border-top:1px solid rgba(27,35,71,.2)}.pts dl>div:last-child{border-bottom:1px solid rgba(27,35,71,.2)}
+.pts dt{font:900 clamp(1.4rem,2.4vw,1.9rem)/1.2 var(--serif)}.pts dd{margin:0;color:var(--ink2);max-width:38em;font-size:1.1rem}.pts .nt{margin-top:26px;color:var(--ink2)}
+
+@media(max-width:900px){
+ .hd{flex-wrap:wrap;gap:0 14px;padding-top:6px}.brand img{width:38px;height:38px}.lg{margin-inline-start:auto}.nav{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none;gap:22px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}.nav::-webkit-scrollbar{display:none}.nv{font-size:.98rem}
+ html{scroll-padding-top:120px}
+ .hero{min-height:calc(100svh - 104px);align-items:end}.hero picture img{object-position:50% 0;height:74%}.hero::after,html[dir=ltr] .hero::after{background:linear-gradient(to bottom,rgba(11,20,56,0) 24%,rgba(11,20,56,.86) 56%,#0B1438 70%)}
+ .hero .wrap{padding-block:0 34px}.hero p{margin:14px 0 22px}.hero h1{font-size:clamp(3rem,15.5vw,4.6rem)}html:not([lang=he]) .hero h1{font-size:clamp(2.4rem,11.5vw,3.6rem)}
+ .vs{min-height:8.2em}html:not([lang=he]) .vs{min-height:12.2em}
+ .tw{grid-template-columns:minmax(0,1fr);min-height:0}.ti>button{grid-template-columns:minmax(0,1fr);padding:20px 0}.ti .tx{grid-column:1}.ti .sc{position:static;display:none;width:min(300px,82%);margin:6px auto 30px}.ti.on .sc{display:block}
+ .wg{display:block}.wg figure+figure{margin-top:34px}.wg figure:first-child figcaption{font-size:1.45rem}.wg img,.wg figure:first-child img{aspect-ratio:4/3}
+ .rail a{flex-basis:80%}.sr,.sr:nth-of-type(even),.bp .wrap{grid-template-columns:minmax(0,1fr)}.sr:nth-of-type(even) .im{order:0}.bp .im{order:-1}
+ .pts dl>div{grid-template-columns:minmax(0,1fr)}
 }
-/* showcase bands */
-.band{padding:70px 0}.band.dk{background:radial-gradient(ellipse at 50% 0,#1b3052,#0C1626 70%);color:#E8DFC9}.band.lt{background:linear-gradient(#FBF7EE,#F2E8D3)}
-.band+.band{border-top:1px solid rgba(227,188,106,.45)}
-.shh{text-align:center;margin-bottom:12px}.shh .eyb{margin:0 0 4px}.band.dk .eyb{color:var(--gold)}
-.h2b{font:900 2.3rem/1.15 var(--fd);color:var(--navy);margin:0}.band.dk .h2b{color:var(--gold2)}
-html:not([lang=he]) .h2b{font-family:var(--fl);letter-spacing:.02em}
-.band .sub{margin:6px 0 0}.band.dk .sub{color:var(--gold)}
-.slead{max-width:760px;margin:16px auto 0;text-align:center;font:500 1.06rem/1.8 var(--fd);color:#2b3346}.band.dk .slead{color:#C9D3E3}
-.sha{justify-content:center;margin-top:34px}.band.dk .lnk{color:var(--gold2)}.band.dk .soon{color:var(--gold2)}
-/* phones */
-.phones{display:flex;justify-content:center;gap:26px;margin-top:38px}
-.ph{margin:0;flex:0 1 230px;text-align:center}
-.scr{display:block;aspect-ratio:390/780;border-radius:30px;overflow:hidden;border:7px solid #05090f;outline:1.5px solid var(--gold);box-shadow:0 20px 44px rgba(0,0,0,.45);background:#0C1626;transition:transform .3s}
-.scr:hover{transform:translateY(-5px)}.scr img{width:100%;height:100%;object-fit:cover;object-position:top}
-.ph figcaption{margin-top:12px;font:700 1rem var(--fd);color:var(--gold2)}
-.chips{list-style:none;padding:0;margin:30px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:900px}
-.chips li{border:1px solid rgba(227,188,106,.6);color:#F1EADB;border-radius:20px;padding:5px 14px;font:500 .92rem var(--fu);background:rgba(227,188,106,.07)}
-/* films */
-.films{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 4px 14px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
-.film{flex:0 0 300px;scroll-snap-align:start;position:relative;border-radius:14px;overflow:hidden;border:1.5px solid var(--gold);box-shadow:0 10px 24px rgba(12,22,38,.25);text-decoration:none;background:#0C1626;transition:transform .25s}
-.film:hover{transform:translateY(-4px)}.film img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.fn{display:block;padding:8px 12px;color:var(--gold2);font:700 .92rem var(--fd);background:linear-gradient(#13233B,#0C1626)}
-/* pillars */
-.pils{display:grid;grid-template-columns:minmax(0,.9fr) 1.1fr;gap:40px;align-items:center;margin-top:36px}
-.pmed{aspect-ratio:4/3;border:1.5px solid var(--gold);border-radius:22px;margin:0;box-shadow:inset 0 0 0 5px #0C1626,0 18px 40px rgba(12,22,38,.25)}
-.pl{display:flex;flex-direction:column;gap:14px}
-.pil{position:relative;padding:16px 20px;padding-inline-start:46px;border-radius:16px;border:1px solid rgba(227,188,106,.55);background:rgba(255,255,255,.55)}
-.band.dk .pil{background:rgba(255,255,255,.04)}
-.pd{position:absolute;inset-inline-start:18px;top:24px;width:11px;height:11px;background:var(--gold);transform:rotate(45deg)}
-.pil b{font:900 1.2rem var(--fd);color:var(--navy)}.band.dk .pil b{color:var(--gold2)}
-.pil p{margin:4px 0 0;font:500 .98rem/1.65 var(--fd);color:#2b3346}.band.dk .pil p{color:#C9D3E3}
-/* campaigns */
-.camps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:36px}
-.camp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 12px 20px;border:1.5px solid var(--gold);border-radius:18px;background:linear-gradient(#13233B,#0F1C31);box-shadow:inset 0 0 0 4px #0C1626,inset 0 0 0 5px rgba(227,188,106,.3)}
-.mono{width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 2rem var(--fd);color:var(--navy);background:radial-gradient(circle at 35% 30%,#F6D98F,#C99A45);box-shadow:0 0 0 3px #0C1626,0 0 0 4.5px var(--gold);margin-bottom:6px}
-.camp b{font:900 1.15rem var(--fd);color:var(--gold2)}.camp small{color:#C9D3E3;font-size:.86rem}
-.note{text-align:center;color:var(--gold);margin:18px 0 0;font:500 .95rem var(--fd)}
-@media (max-width:900px){
- .band{padding:48px 0}.h2b{font-size:1.85rem}
- .phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:0 4px 10px;scrollbar-width:none}.phones::-webkit-scrollbar{display:none}
- .ph{flex:0 0 58%;scroll-snap-align:center}
- .film{flex-basis:78%}
- .pils{grid-template-columns:1fr;gap:22px}
- .camps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.camp{flex:0 0 46%;scroll-snap-align:start}
-}
-html[lang=he] img.t[lang=he],html[lang=en] img.t[lang=en],html[lang=es] img.t[lang=es]{display:block}
-.grid .cl{display:none!important}.pils.solo{grid-template-columns:1fr;max-width:760px;margin-inline:auto}
-@media (max-width:900px){.grid{gap:14px}.grid .m{aspect-ratio:16/8}.grid .cb{padding:12px 16px 14px}}
-.h3s{text-align:center;font:900 1.35rem var(--fd);color:var(--navy);margin:34px 0 14px}
-.sers{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
-.ser{flex:0 1 300px;text-align:center;padding:22px 18px;border-radius:16px;border:1.5px dashed var(--gold);background:linear-gradient(#13233B,#0C1626);display:flex;flex-direction:column;gap:6px}
-.ser .orn-line{width:140px;margin:0 auto 4px}.ser .orn-line i{box-shadow:0 0 0 4px #13233B}
-.ser b{font:900 1.7rem var(--fd);color:var(--gold2)}.ser small{color:var(--gold);font-weight:700}
-</style></head><body><header class="top"><div class="wrap hd">
-<a href="/" class="brand" aria-label="Kudsha Studios"><img src="/assets/emblem.webp" alt=""><span><b>KUDSHA</b><i>STUDIOS</i></span></a>
-<nav class="nav" aria-label="Kudsha"><a href="/torah/" class="nv on"><span lang="he" class="t ">קודשא תורה</span><span lang="en" class="t ">Kudsha Torah</span><span lang="es" class="t ">Kudsha Torá</span></a><a href="/films/" class="nv"><span lang="he" class="t ">סרטים</span><span lang="en" class="t ">Films</span><span lang="es" class="t ">Películas</span></a><a href="/heroes/" class="nv"><span lang="he" class="t ">Kudsha Heroes</span><span lang="en" class="t ">Kudsha Heroes</span><span lang="es" class="t ">Kudsha Heroes</span></a><a href="/bricks/" class="nv"><span lang="he" class="t ">Kudsha Bricks</span><span lang="en" class="t ">Kudsha Bricks</span><span lang="es" class="t ">Kudsha Bricks</span></a><a href="/games/" class="nv"><span lang="he" class="t ">משחקי מחשב</span><span lang="en" class="t ">PC Games</span><span lang="es" class="t ">Juegos de PC</span></a></nav><div class="lg" role="group" aria-label="Language"><button type="button" data-l="he">HE</button><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div></div></header>
-<main><section class="wrap bp">
-<div class="bm"><span class="m bigm"><img src="/assets/torah.jpg" alt="" loading="lazy"></span></div>
-<div class="bt"><p class="eyb">Kudsha Studios</p><h1 class="h1"><span lang="he" class="t ">קודשא תורה</span><span lang="en" class="t ">Kudsha Torah</span><span lang="es" class="t ">Kudsha Torá</span></h1><p class="sub"><span lang="he" class="t ">אפליקציה ללימוד תורה, בכל יום</span><span lang="en" class="t ">A Torah learning app, every day</span><span lang="es" class="t ">Una app para estudiar Torá, cada día</span></p>
-<div class="orn-line"><i></i></div><p class="lead"><span lang="he" class="t ">סידור מבואר, פרשת השבוע עם המפרשים, חוק לישראל, הלכה יומית, משנה וגמרא בביאור משולב, חסידות, מוסר, סיפורי צדיקים וכלים לבית היהודי. הכול בעיצוב אחד, ופועל גם בטלפון וגם במחשב.</span><span lang="en" class="t ">An explained siddur, the weekly portion with its commentators, Chok LeYisrael, daily halacha, Mishnah and Gemara with a woven explanation, Chassidut, mussar, stories of tzaddikim and tools for the Jewish home. All in one design, on phone and computer.</span><span lang="es" class="t ">Un sidur explicado, la parashá semanal con sus comentaristas, Jok LeIsrael, halajá diaria, Mishná y Guemará con explicación entrelazada, jasidut, musar, historias de tzadikim y herramientas para el hogar judío. Todo en un mismo diseño, en el teléfono y en la computadora.</span></p>
-<div class="acts"><a class="btn big" href="https://kudshatorah.com"><span lang="he" class="t ">כניסה לאפליקציה</span><span lang="en" class="t ">Open the app</span><span lang="es" class="t ">Abrir la app</span></a><a class="lnk" href="/"><span lang="he" class="t ">לכל המותגים</span><span lang="en" class="t ">All brands</span><span lang="es" class="t ">Todas las marcas</span></a></div></div></section>
-<section class="band dk" id="s-torah"><div class="wrap"><div class="phones"><figure class="ph"><a href="https://kudshatorah.com" class="scr"><img lang="he" class="t " src="/assets/app/home-he.webp" alt="" loading="lazy"><img lang="en" class="t " src="/assets/app/home-en.webp" alt="" loading="lazy"><img lang="es" class="t " src="/assets/app/home-es.webp" alt="" loading="lazy"></a><figcaption><span lang="he" class="t ">דף הבית</span><span lang="en" class="t ">Home</span><span lang="es" class="t ">Inicio</span></figcaption></figure><figure class="ph"><a href="https://kudshatorah.com" class="scr"><img lang="he" class="t " src="/assets/app/siddur-he.webp" alt="" loading="lazy"><img lang="en" class="t " src="/assets/app/siddur-en.webp" alt="" loading="lazy"><img lang="es" class="t " src="/assets/app/siddur-es.webp" alt="" loading="lazy"></a><figcaption><span lang="he" class="t ">הסידור</span><span lang="en" class="t ">The siddur</span><span lang="es" class="t ">El sidur</span></figcaption></figure><figure class="ph"><a href="https://kudshatorah.com" class="scr"><img lang="he" class="t " src="/assets/app/parasha-he.webp" alt="" loading="lazy"><img lang="en" class="t " src="/assets/app/parasha-en.webp" alt="" loading="lazy"><img lang="es" class="t " src="/assets/app/parasha-es.webp" alt="" loading="lazy"></a><figcaption><span lang="he" class="t ">פרשת השבוע</span><span lang="en" class="t ">Weekly portion</span><span lang="es" class="t ">Parashá semanal</span></figcaption></figure><figure class="ph"><a href="https://kudshatorah.com" class="scr"><img lang="he" class="t " src="/assets/app/bavli-he.webp" alt="" loading="lazy"><img lang="en" class="t " src="/assets/app/bavli-en.webp" alt="" loading="lazy"><img lang="es" class="t " src="/assets/app/bavli-es.webp" alt="" loading="lazy"></a><figcaption><span lang="he" class="t ">תלמוד בבלי</span><span lang="en" class="t ">Talmud Bavli</span><span lang="es" class="t ">Talmud Bavli</span></figcaption></figure></div><ul class="chips"><li><span lang="he" class="t ">סידור מבואר</span><span lang="en" class="t ">Explained siddur</span><span lang="es" class="t ">Sidur explicado</span></li><li><span lang="he" class="t ">פרשת השבוע</span><span lang="en" class="t ">Weekly portion</span><span lang="es" class="t ">Parashá semanal</span></li><li><span lang="he" class="t ">חוק לישראל</span><span lang="en" class="t ">Chok LeYisrael</span><span lang="es" class="t ">Jok LeIsrael</span></li><li><span lang="he" class="t ">הלכה יומית</span><span lang="en" class="t ">Daily halacha</span><span lang="es" class="t ">Halajá diaria</span></li><li><span lang="he" class="t ">משנה</span><span lang="en" class="t ">Mishnah</span><span lang="es" class="t ">Mishná</span></li><li><span lang="he" class="t ">תלמוד בבלי</span><span lang="en" class="t ">Talmud Bavli</span><span lang="es" class="t ">Talmud Bavli</span></li><li><span lang="he" class="t ">חסידות</span><span lang="en" class="t ">Chassidut</span><span lang="es" class="t ">Jasidut</span></li><li><span lang="he" class="t ">מוסר</span><span lang="en" class="t ">Mussar</span><span lang="es" class="t ">Musar</span></li><li><span lang="he" class="t ">סיפורי צדיקים</span><span lang="en" class="t ">Stories of tzaddikim</span><span lang="es" class="t ">Historias de tzadikim</span></li><li><span lang="he" class="t ">תהילים</span><span lang="en" class="t ">Tehillim</span><span lang="es" class="t ">Tehilim</span></li></ul><div class="acts sha"><a class="btn" href="https://kudshatorah.com"><span lang="he" class="t ">כניסה לאפליקציה</span><span lang="en" class="t ">Open the app</span><span lang="es" class="t ">Abrir la app</span></a></div></div></section>
-<section class="wrap sec pr"><div class="prin"><h2 class="h2s"><span lang="he" class="t ">הכול מן המקורות</span><span lang="en" class="t ">Everything from the sources</span><span lang="es" class="t ">Todo desde las fuentes</span></h2><p><span lang="he" class="t ">כל דמות, מקום, חפץ וסיפור נבנים מתוך פסוקי התנ״ך, דברי חז״ל וההלכה, עם ציון המקור. מה שאין לו מקור, לא נכנס.</span><span lang="en" class="t ">Every figure, place, object and story is built from the verses of Tanakh, the words of the Sages and halacha, with its source noted. What has no source does not go in.</span><span lang="es" class="t ">Cada figura, lugar, objeto e historia se construye a partir de los versículos del Tanaj, las palabras de los Sabios y la halajá, con su fuente indicada. Lo que no tiene fuente, no entra.</span></p></div></section>
-</main><footer class="ft"><div class="wrap">
-<div class="orn-line"><i></i></div>
-<img src="/assets/emblem.webp" alt="" class="femb">
-<p class="fp"><span lang="he" class="t ">סיפורים, לימוד ומשחק, מן המקורות של תורת ישראל</span><span lang="en" class="t ">Stories, learning and play, from the sources of the Torah</span><span lang="es" class="t ">Historias, estudio y juego, desde las fuentes de la Torá</span></p>
-<p class="fl"><a href="https://wa.me/16468213280" rel="noopener"><span lang="he" class="t ">צרו קשר בוואטסאפ</span><span lang="en" class="t ">Contact us on WhatsApp</span><span lang="es" class="t ">Contáctenos por WhatsApp</span></a> · <a href="https://kudshatorah.com">kudshatorah.com</a></p>
-<p class="fc">© Kudsha Studios · <span lang="he" class="t ">כל הזכויות שמורות</span><span lang="en" class="t ">All rights reserved</span><span lang="es" class="t ">Todos los derechos reservados</span></p></div></footer>
-<script>(function(){
-var D=document,H=D.documentElement,K='ks-lang',q=new URLSearchParams(location.search).get('lang');
-function pick(){if(/^(he|en|es)$/.test(q||''))return q;try{var s=localStorage.getItem(K);if(s)return s}catch(e){}var n=(navigator.language||'he').slice(0,2);return n==='en'||n==='es'?n:'he'}
-var v=D.getElementById('tv'),snd=D.getElementById('snd');
-function set(l){H.lang=l;H.dir=l==='he'?'rtl':'ltr';try{localStorage.setItem(K,l)}catch(e){}
- D.querySelectorAll('.lg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
- if(v){var src='/video/trailer-'+l+'.mp4',s=v.querySelector('source');if(s.getAttribute('src')!==src){var t=v.currentTime,m=v.muted;s.setAttribute('src',src);v.load();v.muted=m;v.addEventListener('loadedmetadata',function f(){v.removeEventListener('loadedmetadata',f);try{v.currentTime=t}catch(e){}v.play().catch(function(){})})}}}
-D.querySelectorAll('.lg button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
-if(snd&&v)snd.addEventListener('click',function(){v.muted=false;v.loop=false;v.currentTime=0;v.controls=true;v.play().catch(function(){});snd.hidden=true});
-if(v)v.addEventListener('ended',function(){v.muted=true;v.loop=true;v.controls=false;if(snd)snd.hidden=false;v.play().catch(function(){})});
-set(pick());var on=D.querySelector(".nv.on");if(on&&on.scrollIntoView&&innerWidth<900)on.scrollIntoView({inline:"center",block:"nearest"});
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style></head><body><a class="skip" href="#main"><span lang="he" class="t ">דילוג לתוכן</span><span lang="en" class="t ">Skip to content</span><span lang="es" class="t ">Saltar al contenido</span></a><header class="top"><div class="wrap hd"><a href="/" class="brand" aria-label="Kudsha Studios"><img src="/assets/emblem.webp" width="42" height="42" alt=""><b>KUDSHA</b></a><nav class="nav" aria-label="Kudsha"><a href="/torah/" class="nv on" aria-current=page><span lang="he" class="t ">אפליקציית הלימוד</span><span lang="en" class="t ">Learning app</span><span lang="es" class="t ">App de estudio</span></a><a href="/films/" class="nv"><span lang="he" class="t ">סרטים</span><span lang="en" class="t ">Films</span><span lang="es" class="t ">Películas</span></a><a href="/heroes/" class="nv"><span lang="he" class="t ">אפליקציית המשחק</span><span lang="en" class="t ">Game app</span><span lang="es" class="t ">App de juego</span></a><a href="/games/" class="nv"><span lang="he" class="t ">משחקי מחשב</span><span lang="en" class="t ">PC games</span><span lang="es" class="t ">Juegos de PC</span></a></nav><div class="lg" role="group" aria-label="Language"><button type="button" data-l="he" aria-label="עברית">עב</button><button type="button" data-l="en" aria-label="English">EN</button><button type="button" data-l="es" aria-label="Español">ES</button></div></div></header><main id="main"><section class="bp"><div class="wrap"><div><h1><span lang="he" class="t ">אפליקציית קודשא</span><span lang="en" class="t ">The Kudsha app</span><span lang="es" class="t ">La app Kudsha</span></h1><p class="sub"><span lang="he" class="t ">אפליקציה ללימוד תורה, בכל יום</span><span lang="en" class="t ">A Torah learning app, every day</span><span lang="es" class="t ">Una app para estudiar Torá, cada día</span></p><p class="lead"><span lang="he" class="t ">סידור מבואר, פרשת השבוע עם המפרשים, חוק לישראל, הלכה יומית, משנה וגמרא בביאור משולב, חסידות, מוסר, סיפורי צדיקים וכלים לבית היהודי. הכול בעיצוב אחד, ופועל גם בטלפון וגם במחשב.</span><span lang="en" class="t ">An explained siddur, the weekly portion with its commentators, Chok LeYisrael, daily halacha, Mishnah and Gemara with a woven explanation, Chassidut, mussar, stories of tzaddikim and tools for the Jewish home. All in one design, on phone and computer.</span><span lang="es" class="t ">Un sidur explicado, la parashá semanal con sus comentaristas, Jok LeIsrael, halajá diaria, Mishná y Guemará con explicación entrelazada, jasidut, musar, historias de tzadikim y herramientas para el hogar judío. Todo en un mismo diseño, en el teléfono y en la computadora.</span></p><div class="acts"><a class="btn" href="https://kudshatorah.com"><span lang="he" class="t ">כניסה לאפליקציה</span><span lang="en" class="t ">Open the app</span><span lang="es" class="t ">Abrir la app</span></a></div></div><div class="im"><img src="/assets/photo/sefer.webp" width="1400" height="788" alt="" loading="lazy" decoding="async"></div></div></section><section class="weave" id="weave"><div class="wrap"><h2><span lang="he" class="t ">הפסוק נשאר כמו שהוא. ההסבר נכנס בין המילים.</span><span lang="en" class="t ">The verse stays as it is. The explanation goes between the words.</span><span lang="es" class="t ">El versículo queda como es. La explicación entra entre las palabras.</span></h2><div class="vs"><span lang="he" class="t k"><span class="v">תּוֹרָה צִוָּה־לָנוּ מֹשֶׁה</span> <span class="b">התורה שציווה לנו משה</span> <span class="v">מוֹרָשָׁה קְהִלַּת יַעֲקֹב:</span> <span class="b">היא ירושה לכל קהילת יעקב; אחזנו בה, ולא נעזוב אותה.</span></span><span lang="en" class="t k"><span class="v">Moshe commanded us the Torah, an inheritance of the congregation of Yaakov.</span> <span class="b">The Torah is the inheritance of all the congregation of Yaakov; we hold on to it and will never leave it.</span></span><span lang="es" class="t k"><span class="v">Moshé nos ordenó una Torá, herencia de la congregación de Yaakov.</span> <span class="b">La Torá es la herencia de todo el pueblo; nos aferramos a ella y nunca la dejaremos.</span></span></div>
+<div class="wb"><div class="sw" role="group"><button type="button" data-w="1" aria-pressed="true"><span lang="he" class="t ">עם ביאור</span><span lang="en" class="t ">With explanation</span><span lang="es" class="t ">Con explicación</span></button><button type="button" data-w="0" aria-pressed="false"><span lang="he" class="t ">הפסוק בלבד</span><span lang="en" class="t ">Verse only</span><span lang="es" class="t ">Solo el versículo</span></button></div><span class="src"><span lang="he" class="t ">דברים לג, ד</span><span lang="en" class="t ">Devarim 33:4</span><span lang="es" class="t ">Devarim 33:4</span></span></div></div></section><section class="today"><div class="wrap"><h2><span lang="he" class="t ">מה פותחים היום</span><span lang="en" class="t ">What to open today</span><span lang="es" class="t ">Qué abrir hoy</span></h2><div class="tw"><div class="ti on"><button type="button" aria-expanded="true"><span class="mo"><span lang="he" class="t ">כל יום</span><span lang="en" class="t ">Every day</span><span lang="es" class="t ">Cada día</span></span><span class="wh"><span lang="he" class="t ">חוק לישראל מבואר</span><span lang="en" class="t ">Chok LeYisrael, explained</span><span lang="es" class="t ">Jok LeIsrael, explicado</span></span><span class="tx"><span lang="he" class="t ">תורה, נביאים, כתובים, משנה, גמרא, זוהר, הלכה ומוסר ליום הזה, עם ביאור פשוט.</span><span lang="en" class="t ">Torah, Prophets, Writings, Mishnah, Gemara, Zohar, halacha and mussar for this day, with a plain explanation.</span><span lang="es" class="t ">Torá, Profetas, Escritos, Mishná, Guemará, Zóhar, halajá y musar para este día, con una explicación sencilla.</span></span></button><div class="sc"><div class="phone"><img lang="he" class="t k" src="/assets/screens/chok-he.webp" width="780" height="1420" alt="" loading="lazy" decoding="async"><img lang="en" class="t k" src="/assets/screens/chok-en.webp" width="780" height="1420" alt="" loading="lazy" decoding="async"><img lang="es" class="t k" src="/assets/screens/chok-es.webp" width="780" height="1420" alt="" loading="lazy" decoding="async"></div></div></div><div class="ti"><button type="button" aria-expanded="false"><span class="mo"><span lang="he" class="t ">לפני התפילה</span><span lang="en" class="t ">Before prayer</span><span lang="es" class="t ">Antes de rezar</span></span><span class="wh"><span lang="he" class="t ">הסידור המבואר</span><span lang="en" class="t ">The explained siddur</span><span lang="es" class="t ">El sidur explicado</span></span><span class="tx"><span lang="he" class="t ">קטע אחר קטע, עם ההלכה, הטעם והדרכה מעשית.</span><span lang="en" class="t ">Passage by passage, with the halacha, the meaning and practical guidance.</span><span lang="es" class="t ">Pasaje por pasaje, con la halajá, el sentido y una guía práctica.</span></span></button><div class="sc"><div class="phone"><img lang="he" class="t k" src="/assets/screens/siddur-he.webp" width="780" height="1420" alt="" loading="lazy" decoding="async"><img lang="en" class="t k" src="/assets/screens/siddur-en.webp" width="780" height="1420" alt="" loading="lazy" decoding="async"><img lang="es" class="t k" src="/assets/screens/siddur-es.webp" width="780" height="1420" alt="" loading="lazy" decoding="async"></div></div></div><div class="ti"><button type="button" aria-expanded="false"><span class="mo"><span lang="he" class="t ">לקראת שבת</span><span lang="en" class="t ">Toward Shabbat</span><span lang="es" class="t ">Hacia Shabat</span></span><span class="wh"><span lang="he" class="t ">פרשת השבוע</span><span lang="en" class="t ">The weekly parasha</span><span lang="es" class="t ">La parashá semanal</span></span><span class="tx"><span lang="he" class="t ">שניים מקרא ואחד תרגום, המפרשים, ורעיונות לשולחן שבת.</span><span lang="en" class="t ">The parasha twice with Targum Onkelos, the commentators, and ideas for the Shabbat table.</span><span lang="es" class="t ">La parashá dos veces con Targum Onkelos, los comentaristas e ideas para la mesa de Shabat.</span></span></button><div class="sc"><div class="phone"><img lang="he" class="t k" src="/assets/screens/parasha-he.webp" width="780" height="1420" alt="" loading="lazy" decoding="async"><img lang="en" class="t k" src="/assets/screens/parasha-en.webp" width="780" height="1420" alt="" loading="lazy" decoding="async"><img lang="es" class="t k" src="/assets/screens/parasha-es.webp" width="780" height="1420" alt="" loading="lazy" decoding="async"></div></div></div><div class="ti"><button type="button" aria-expanded="false"><span class="mo"><span lang="he" class="t ">בחברותא</span><span lang="en" class="t ">With a study partner</span><span lang="es" class="t ">Con un compañero</span></span><span class="wh"><span lang="he" class="t ">תלמוד בבלי</span><span lang="en" class="t ">Talmud Bavli</span><span lang="es" class="t ">Talmud Bavli</span></span><span class="tx"><span lang="he" class="t ">כל מסכתות הש״ס, ופרקים מבוארים בצורת הדף.</span><span lang="en" class="t ">Every tractate of the Talmud, and explained chapters in daf form.</span><span lang="es" class="t ">Todos los tratados del Talmud, y capítulos explicados en formato de daf.</span></span></button><div class="sc"><div class="phone"><img lang="he" class="t k" src="/assets/screens/bavli-he.webp" width="780" height="1420" alt="" loading="lazy" decoding="async"><img lang="en" class="t k" src="/assets/screens/bavli-en.webp" width="780" height="1420" alt="" loading="lazy" decoding="async"><img lang="es" class="t k" src="/assets/screens/bavli-es.webp" width="780" height="1420" alt="" loading="lazy" decoding="async"></div></div></div></div><p class="also"><span lang="he" class="t ">ויש גם הלכה יומית, משנה, חסידות, מוסר, תהילים וסיפורי צדיקים.</span><span lang="en" class="t ">There is also daily halacha, Mishnah, Chassidut, mussar, Tehillim and stories of tzaddikim.</span><span lang="es" class="t ">También hay halajá diaria, Mishná, jasidut, musar, Tehilim e historias de tzadikim.</span></p><div class="acts"><a class="btn" href="https://kudshatorah.com"><span lang="he" class="t ">כניסה לאפליקציה</span><span lang="en" class="t ">Open the app</span><span lang="es" class="t ">Abrir la app</span></a></div></div></section><section class="who"><div class="wrap"><h2><span lang="he" class="t ">למי זה</span><span lang="en" class="t ">Who it is for</span><span lang="es" class="t ">Para quién es</span></h2><div class="wg"><figure><img src="/assets/photo/abba.webp" width="1100" height="619" alt="" loading="lazy" decoding="async"><figcaption><span lang="he" class="t ">להורה שהילד שלו שואל, והוא רוצה לענות.</span><span lang="en" class="t ">For the parent whose child asks, and who wants to answer.</span><span lang="es" class="t ">Para el padre cuyo hijo pregunta, y que quiere responder.</span></figcaption></figure><figure><img src="/assets/photo/saba.webp" width="1100" height="619" alt="" loading="lazy" decoding="async"><figcaption><span lang="he" class="t ">לסבא ולנכד, כל אחד בשפה שלו.</span><span lang="en" class="t ">For a grandfather and grandson, each in his own language.</span><span lang="es" class="t ">Para un abuelo y su nieto, cada uno en su idioma.</span></figcaption></figure><figure><img src="/assets/photo/chavruta.webp" width="1100" height="619" alt="" loading="lazy" decoding="async"><figcaption><span lang="he" class="t ">למי שלומד שנים, ולמי שהתחיל השבוע.</span><span lang="en" class="t ">For those who have learned for years, and those who began this week.</span><span lang="es" class="t ">Para quien estudia desde hace años, y para quien empezó esta semana.</span></figcaption></figure></div></div></section><section class="film"><div class="wrap"><h2><span lang="he" class="t ">חצי דקה על האפליקציה</span><span lang="en" class="t ">Half a minute about the app</span><span lang="es" class="t ">Medio minuto sobre la app</span></h2><div class="fv"><video id="tv" preload="none" playsinline poster="/assets/photo/shabbat.webp"><source src="/video/app-film-he.mp4" type="video/mp4"></video><button type="button" id="play" class="btn"><span lang="he" class="t ">לצפייה בסרט</span><span lang="en" class="t ">Play the film</span><span lang="es" class="t ">Ver la película</span></button></div></div></section><section class="close"><div class="wrap"><h2><span lang="he" class="t ">מה שאין לו מקור, לא נכנס.</span><span lang="en" class="t ">What has no source does not go in.</span><span lang="es" class="t ">Lo que no tiene fuente, no entra.</span></h2><p><span lang="he" class="t ">כל דמות, מקום, חפץ וסיפור נבנים מתוך פסוקי התנ״ך, דברי חז״ל וההלכה, עם ציון המקור.</span><span lang="en" class="t ">Every figure, place, object and story is built from the verses of Tanakh, the words of the Sages and halacha, with its source noted.</span><span lang="es" class="t ">Cada figura, lugar, objeto e historia se construye a partir de los versículos del Tanaj, las palabras de los Sabios y la halajá, con su fuente indicada.</span></p>
+<div class="acts"><a class="btn" href="https://kudshatorah.com"><span lang="he" class="t ">כניסה לאפליקציה</span><span lang="en" class="t ">Open the app</span><span lang="es" class="t ">Abrir la app</span></a><a class="lnk" href="https://wa.me/16468213280" rel="noopener"><span lang="he" class="t ">צרו קשר בוואטסאפ</span><span lang="en" class="t ">Contact us on WhatsApp</span><span lang="es" class="t ">Contáctenos por WhatsApp</span></a></div></div></section></main><footer class="ft"><div class="wrap"><span>© Kudsha Studios</span><nav><a href="/torah/"><span lang="he" class="t ">אפליקציית הלימוד</span><span lang="en" class="t ">Learning app</span><span lang="es" class="t ">App de estudio</span></a><a href="/films/"><span lang="he" class="t ">סרטים</span><span lang="en" class="t ">Films</span><span lang="es" class="t ">Películas</span></a><a href="/heroes/"><span lang="he" class="t ">אפליקציית המשחק</span><span lang="en" class="t ">Game app</span><span lang="es" class="t ">App de juego</span></a><a href="/games/"><span lang="he" class="t ">משחקי מחשב</span><span lang="en" class="t ">PC games</span><span lang="es" class="t ">Juegos de PC</span></a><a href="/bricks/">Kudsha Bricks</a></nav></div></footer><script>(function(){
+var D=document,H=D.documentElement,K='ks-lang',q=new URLSearchParams(location.search).get('lang'),A=function(s){return [].slice.call(D.querySelectorAll(s))};
+function pick(){if(/^(he|en|es)$/.test(q||''))return q;try{var s=localStorage.getItem(K);if(/^(he|en|es)$/.test(s||''))return s}catch(e){}var n=(navigator.language||'he').slice(0,2);return n==='en'||n==='es'?n:'he'}
+var v=D.getElementById('tv'),pb=D.getElementById('play');
+function set(l){H.lang=l;H.dir=l==='he'?'rtl':'ltr';try{localStorage.setItem(K,l)}catch(e){}A('.lg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});if(v&&l!=='he')v.pause()}
+A('.lg button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+if(v&&pb)pb.addEventListener('click',function(){pb.hidden=true;v.controls=true;v.play().catch(function(){});v.focus()});
+var w=D.querySelector('.weave');
+if(w){var B=A('.sw button'),show=function(on){w.classList.toggle('off',!on);B.forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.w==='1')===on)})},touched=false;
+ B.forEach(function(b){b.addEventListener('click',function(){touched=true;show(b.dataset.w==='1')})});
+ /* the one authored moment: verse first, then the explanation enters */
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&w.getBoundingClientRect().top>innerHeight*.9){show(false);var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();setTimeout(function(){if(!touched)show(true)},900)}},{threshold:.55});o.observe(w.querySelector('.vs'))}}
+A('.ti>button').forEach(function(b){b.addEventListener('click',function(){A('.ti').forEach(function(t){var on=t===b.parentNode;t.classList.toggle('on',on);t.firstElementChild.setAttribute('aria-expanded',on)})})});
+set(pick());var on=D.querySelector('.nv.on');if(on&&innerWidth<900)on.parentNode.scrollLeft=on.offsetLeft-60;
 })();
 </script></body></html>

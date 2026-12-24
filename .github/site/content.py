@@ -4,11 +4,10 @@ TORAH = 'https://kudshatorah.com'
 WA = 'https://wa.me/16468213280'
 
 NAV = [  # id, he, en, es
-    ('torah', 'קודשא תורה', 'Kudsha Torah', 'Kudsha Torá'),
+    ('torah', 'אפליקציית הלימוד', 'Learning app', 'App de estudio'),
     ('films', 'סרטים', 'Films', 'Películas'),
-    ('heroes', 'Kudsha Heroes', 'Kudsha Heroes', 'Kudsha Heroes'),
-    ('bricks', 'Kudsha Bricks', 'Kudsha Bricks', 'Kudsha Bricks'),
-    ('games', 'משחקי מחשב', 'PC Games', 'Juegos de PC'),
+    ('heroes', 'אפליקציית המשחק', 'Game app', 'App de juego'),
+    ('games', 'משחקי מחשב', 'PC games', 'Juegos de PC'),
 ]
 
 UI = {
@@ -32,7 +31,7 @@ UI = {
 
 # id: (title he/en/es, short he/en/es, long he/en/es, image, cta (url, he,en,es) or None)
 BRANDS = {
- 'torah': (('קודשא תורה', 'Kudsha Torah', 'Kudsha Torá'),
+ 'torah': (('אפליקציית קודשא', 'The Kudsha app', 'La app Kudsha'),
    ('אפליקציה ללימוד תורה, בכל יום', 'A Torah learning app, every day', 'Una app para estudiar Torá, cada día'),
    ('סידור מבואר, פרשת השבוע עם המפרשים, חוק לישראל, הלכה יומית, משנה וגמרא בביאור משולב, חסידות, מוסר, סיפורי צדיקים וכלים לבית היהודי. הכול בעיצוב אחד, ופועל גם בטלפון וגם במחשב.',
     'An explained siddur, the weekly portion with its commentators, Chok LeYisrael, daily halacha, Mishnah and Gemara with a woven explanation, Chassidut, mussar, stories of tzaddikim and tools for the Jewish home. All in one design, on phone and computer.',
@@ -44,7 +43,7 @@ BRANDS = {
     'The thirteen tales of Rebbe Nachman of Breslov as illustrated, narrated films, in Hebrew, English and Spanish. The films are inside the Kudsha app, next to the full text of each tale.',
     'Los trece cuentos del Rebe Najman de Breslov como películas ilustradas y narradas, en hebreo, inglés y español. Las películas están dentro de la app Kudsha, junto al texto completo de cada cuento.'),
    'tales.jpg', (TORAH + '/?a=kd-tales', 'לסרטים באפליקציה', 'Watch in the app', 'Ver en la app')),
- 'heroes': (('Kudsha Heroes', 'Kudsha Heroes', 'Kudsha Heroes'),
+ 'heroes': (('אפליקציית המשחק', 'The game app', 'La app de juego'),
    ('משחק אפליקציה עם דמויות מן התנ״ך', 'An app game with figures from the Tanakh', 'Un juego de app con figuras del Tanaj'),
    ('משחק לטלפון ולטאבלט שבו הדמויות הן אנשי התנ״ך, מוצגים בענווה וביראת שמיים, כמו שהם מתוארים בפסוקים ובדברי חז״ל. כל משימה נשענת על מקור, וכל מקור מוצג לשחקן.',
     'A phone and tablet game whose figures are the people of the Tanakh, shown with humility and fear of Heaven, as the verses and the Sages describe them. Every mission rests on a source, and every source is shown to the player.',
@@ -110,11 +109,11 @@ PILLARS = {
  ],
 }
 CAMPAIGNS = [  # Hebrew initial, name, scope
-  ('א', ('אברהם אבינו', 'Avraham', 'Avraham'), ('בראשית יב–כה', 'Genesis 12–25', 'Génesis 12–25')),
-  ('י', ('יעקב אבינו', 'Yaakov', 'Yaakov'), ('בראשית כה–נ', 'Genesis 25–50', 'Génesis 25–50')),
-  ('י', ('יוסף הצדיק', 'Yosef', 'Yosef'), ('בראשית לז–נ', 'Genesis 37–50', 'Génesis 37–50')),
-  ('מ', ('משה רבנו', 'Moshe', 'Moshé'), ('שמות ב – דברים לד', 'Exodus 2 – Deuteronomy 34', 'Éxodo 2 – Deuteronomio 34')),
-  ('ד', ('דוד המלך', 'King David', 'El rey David'), ('שמואל א טז – מלכים א ב', '1 Samuel 16 – 1 Kings 2', '1 Samuel 16 – 1 Reyes 2')),
+  ('א', ('אברהם אבינו', 'Avraham', 'Avraham'), ('בראשית יב–כה', 'Bereshit 12–25', 'Bereshit 12–25')),
+  ('י', ('יעקב אבינו', 'Yaakov', 'Yaakov'), ('בראשית כה–נ', 'Bereshit 25–50', 'Bereshit 25–50')),
+  ('י', ('יוסף הצדיק', 'Yosef', 'Yosef'), ('בראשית לז–נ', 'Bereshit 37–50', 'Bereshit 37–50')),
+  ('מ', ('משה רבנו', 'Moshe', 'Moshé'), ('שמות ב – דברים לד', 'Shemot 2 – Devarim 34', 'Shemot 2 – Devarim 34')),
+  ('ד', ('דוד המלך', 'King David', 'El rey David'), ('שמואל א טז – מלכים א ב', 'I Shmuel 16 – I Melachim 2', 'I Shmuel 16 – I Melajim 2')),
 ]
 SERIES_SOON = [
   ('אגדתא', 'Agadeta', 'Agadeta'),
@@ -122,3 +121,47 @@ SERIES_SOON = [
 ]
 SHOW_UI['series'] = ('סדרות חדשות', 'New series', 'Nuevas series')
 SHOW_UI['series_soon'] = ('סדרה חדשה · בקרוב', 'New series · Coming soon', 'Nueva serie · Próximamente')
+
+
+# ---- December 2026 redesign ----
+HERO = {
+  'h': (('אבא, מה זה', '״מורשה״?'), ('Abba, what does', 'morasha mean?'), ('Abba, ¿qué significa', 'morashá?')),
+  'sub': ('כל מילה מהתורה, וההסבר בדיוק במקום.', 'Every word of the Torah, with its explanation right in place.', 'Cada palabra de la Torá, con su explicación en el lugar exacto.'),
+  'see': ('איך זה נראה', 'See how it looks', 'Ver cómo se ve'),
+}
+WEAVE = {
+  'h': ('הפסוק נשאר כמו שהוא. ההסבר נכנס בין המילים.', 'The verse stays as it is. The explanation goes between the words.', 'El versículo queda como es. La explicación entra entre las palabras.'),
+  'on': ('עם ביאור', 'With explanation', 'Con explicación'),
+  'off': ('הפסוק בלבד', 'Verse only', 'Solo el versículo'),
+  'src': ('דברים לג, ד', 'Devarim 33:4', 'Devarim 33:4'),
+  # (kind, text): v = verse, b = explanation. As shown in the app.
+  'he': [('v', 'תּוֹרָה צִוָּה־לָנוּ מֹשֶׁה'), ('b', 'התורה שציווה לנו משה'), ('v', 'מוֹרָשָׁה קְהִלַּת יַעֲקֹב:'), ('b', 'היא ירושה לכל קהילת יעקב; אחזנו בה, ולא נעזוב אותה.')],
+  'en': [('v', 'Moshe commanded us the Torah, an inheritance of the congregation of Yaakov.'), ('b', 'The Torah is the inheritance of all the congregation of Yaakov; we hold on to it and will never leave it.')],
+  'es': [('v', 'Moshé nos ordenó una Torá, herencia de la congregación de Yaakov.'), ('b', 'La Torá es la herencia de todo el pueblo; nos aferramos a ella y nunca la dejaremos.')],
+}
+TODAY_H = ('מה פותחים היום', 'What to open today', 'Qué abrir hoy')
+TODAY = [  # screen, moment, what, text
+  ('chok', ('כל יום', 'Every day', 'Cada día'), ('חוק לישראל מבואר', 'Chok LeYisrael, explained', 'Jok LeIsrael, explicado'),
+   ('תורה, נביאים, כתובים, משנה, גמרא, זוהר, הלכה ומוסר ליום הזה, עם ביאור פשוט.', 'Torah, Prophets, Writings, Mishnah, Gemara, Zohar, halacha and mussar for this day, with a plain explanation.', 'Torá, Profetas, Escritos, Mishná, Guemará, Zóhar, halajá y musar para este día, con una explicación sencilla.')),
+  ('siddur', ('לפני התפילה', 'Before prayer', 'Antes de rezar'), ('הסידור המבואר', 'The explained siddur', 'El sidur explicado'),
+   ('קטע אחר קטע, עם ההלכה, הטעם והדרכה מעשית.', 'Passage by passage, with the halacha, the meaning and practical guidance.', 'Pasaje por pasaje, con la halajá, el sentido y una guía práctica.')),
+  ('parasha', ('לקראת שבת', 'Toward Shabbat', 'Hacia Shabat'), ('פרשת השבוע', 'The weekly parasha', 'La parashá semanal'),
+   ('שניים מקרא ואחד תרגום, המפרשים, ורעיונות לשולחן שבת.', 'The parasha twice with Targum Onkelos, the commentators, and ideas for the Shabbat table.', 'La parashá dos veces con Targum Onkelos, los comentaristas e ideas para la mesa de Shabat.')),
+  ('bavli', ('בחברותא', 'With a study partner', 'Con un compañero'), ('תלמוד בבלי', 'Talmud Bavli', 'Talmud Bavli'),
+   ('כל מסכתות הש״ס, ופרקים מבוארים בצורת הדף.', 'Every tractate of the Talmud, and explained chapters in daf form.', 'Todos los tratados del Talmud, y capítulos explicados en formato de daf.')),
+]
+ALSO = ('ויש גם הלכה יומית, משנה, חסידות, מוסר, תהילים וסיפורי צדיקים.', 'There is also daily halacha, Mishnah, Chassidut, mussar, Tehillim and stories of tzaddikim.', 'También hay halajá diaria, Mishná, jasidut, musar, Tehilim e historias de tzadikim.')
+WHO_H = ('למי זה', 'Who it is for', 'Para quién es')
+WHO = [
+  ('abba', ('להורה שהילד שלו שואל, והוא רוצה לענות.', 'For the parent whose child asks, and who wants to answer.', 'Para el padre cuyo hijo pregunta, y que quiere responder.')),
+  ('saba', ('לסבא ולנכד, כל אחד בשפה שלו.', 'For a grandfather and grandson, each in his own language.', 'Para un abuelo y su nieto, cada uno en su idioma.')),
+  ('chavruta', ('למי שלומד שנים, ולמי שהתחיל השבוע.', 'For those who have learned for years, and those who began this week.', 'Para quien estudia desde hace años, y para quien empezó esta semana.')),
+]
+FILM_H = ('חצי דקה על האפליקציה', 'Half a minute about the app', 'Medio minuto sobre la app')
+PLAY = ('לצפייה בסרט', 'Play the film', 'Ver la película')
+TALES_H = ('סיפורי מעשיות, שלושה עשר סרטים', 'Sippurei Maasiyot, thirteen films', 'Sippurei Maasiyot, trece películas')
+STUDIO_H = ('ועוד מהסטודיו', 'More from the studio', 'Más del estudio')
+CLOSE = ('מה שאין לו מקור, לא נכנס.', 'What has no source does not go in.', 'Lo que no tiene fuente, no entra.')
+CLOSE_P = ('כל דמות, מקום, חפץ וסיפור נבנים מתוך פסוקי התנ״ך, דברי חז״ל וההלכה, עם ציון המקור.', 'Every figure, place, object and story is built from the verses of Tanakh, the words of the Sages and halacha, with its source noted.', 'Cada figura, lugar, objeto e historia se construye a partir de los versículos del Tanaj, las palabras de los Sabios y la halajá, con su fuente indicada.')
+OPEN = ('כניסה לאפליקציה', 'Open the app', 'Abrir la app')
+SKIP = ('דילוג לתוכן', 'Skip to content', 'Saltar al contenido')
