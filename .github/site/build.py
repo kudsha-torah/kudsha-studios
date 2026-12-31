@@ -115,7 +115,7 @@ def cinema():
 <section class="scn tl">{vid('tales')}<div><div class="wrap">{ttl('tales', CINE['tales'])}<p class="big" style="margin-bottom:0">{t3(CINE['tales_p'])}</p></div>{rail()}</div></section>
 {series()}{gapp()}{side('games', 'pc')}{side('cards', 'cards')}{side('box', 'box')}{side('bricks', 'bricks')}{end()}</main>''' + footer()
 
-SCENE = {'torah': 'family', 'films': 'tales', 'heroes': 'gapp', 'games': 'pc', 'cards': 'cards', 'box': 'box', 'bricks': 'bricks'}
+SCENE = {'torah': 'family', 'films': 'tales', 'heroes': 'gapp', 'games': 'pc-page', 'cards': 'cards', 'box': 'box', 'bricks': 'bricks'}
 def points(rows, note=''):
     return '<section class="pts"><div class="wrap"><dl>' + ''.join(f'<div><dt>{t3(h)}</dt><dd>{t3(x)}</dd></div>' for h, x in rows) + f'</dl>{note}</div></section>'
 def gallery(b): return '<section class="gal"><div class="wrap">' + ''.join(f'<img src="/assets/product/{g}.webp" width="1400" height="887" alt="" loading="lazy" decoding="async">' for g in GALLERY[b]) + '</div></section>'
